@@ -74,6 +74,7 @@ Los datos sin confirmar están en `null` o vacíos en `src/data/` y la página l
 - **Animaciones.** La entrada de la hero es CSS. Las ligadas al scroll usan Motion con `LazyMotion` para cargar solo lo necesario.
 - **Fuente alojada en el proyecto.** Archivo es un solo archivo variable de 100 kB, sin peticiones a terceros ni dependencias. Se precarga en `index.html`.
 - **Paleta cerrada.** Los colores por defecto de Tailwind están anulados para que solo se use la paleta aprobada.
+- **Fotos ligeras en celular.** `*-small.webp` son las mismas fotos a menor ancho; el navegador elige con `srcSet`. `about-*-portrait.webp` recorta los lados que no se ven en pantallas verticales, sin bajar la resolución. Al cambiar una foto, regenera también su versión ligera.
 
 ## Fotografías de referencia
 

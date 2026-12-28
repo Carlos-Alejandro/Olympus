@@ -22,12 +22,15 @@ function Scene({ principle, index, step }: StepProps) {
     <div
       className={`absolute inset-0 overflow-hidden bg-background transition-[clip-path] duration-1200 ease-in-out-smooth ${isShown ? '[clip-path:inset(0%_0%_0%_0%)]' : '[clip-path:inset(0%_0%_0%_100%)]'}`}
     >
-      <img
-        {...principle.photo}
-        alt=""
-        loading="lazy"
-        className={`size-full object-cover object-[70%_50%] transition-[scale] duration-2000 ease-out-expo ${isShown ? 'scale-100' : 'scale-125'}`}
-      />
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcSet={principle.portrait} width={960} height={1200} />
+        <img
+          {...principle.photo}
+          alt=""
+          loading="lazy"
+          className={`size-full object-cover object-[70%_50%] transition-[scale] duration-2000 ease-out-expo ${isShown ? 'scale-100' : 'scale-125'}`}
+        />
+      </picture>
       {/* Misma luz que la hero, y sombra para que el texto se lea sobre cualquier foto */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_90%_40%,var(--color-accent),transparent_60%)] opacity-80 mix-blend-color" />
       <div className="absolute inset-0 bg-linear-to-t from-background via-background/40 via-55% to-background/75 lg:via-background/15" />

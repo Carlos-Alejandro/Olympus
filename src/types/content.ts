@@ -6,4 +6,7 @@ export interface Photo {
   alt: string
   width: number
   height: number
+  /** Versiones por ancho; el navegador elige según `sizes` y la densidad de la pantalla. */
+  srcSet?: string
+  sizes?: string
 }
