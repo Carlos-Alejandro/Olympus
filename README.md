@@ -1,0 +1,53 @@
+# Olympus CrossFit
+
+Landing page oficial de Olympus CrossFit. Presenta el gimnasio, fortalece su presencia digital y atrae nuevos clientes.
+
+**Estado:** base técnica lista. El diseño visual y las secciones están pendientes.
+
+## Requisitos
+
+- Node.js y npm. Probado con Node.js 24.21.0 y npm 11.19.0.
+
+## Puesta en marcha
+
+```bash
+npm ci
+npm run dev
+```
+
+## Comandos
+
+| Comando | Descripción |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo con Vite DevTools |
+| `npm run lint` | Análisis estático con ESLint |
+| `npm run typecheck` | Comprobación de tipos |
+| `npm run build` | Comprobación de tipos y build de producción en `dist/` |
+| `npm run preview` | Vista previa local del build |
+
+## Tecnologías
+
+React 19, TypeScript 6, Vite 8, Tailwind CSS 4, Lucide React, Motion y ESLint 10. Las versiones exactas están en `package-lock.json`.
+
+## Arquitectura
+
+Arquitectura orientada a secciones: cada sección de la landing es independiente y usa componentes compartidos.
+
+```
+src/
+├── app/App.tsx                  Composición principal
+├── components/ui/Container.tsx  Ancho máximo y márgenes laterales
+├── data/site.ts                 Contenido centralizado
+├── styles/globals.css           Tailwind, estilos base y tokens
+└── main.tsx                     Punto de entrada
+```
+
+Las demás carpetas (`sections/`, `components/layout/`, `assets/`, `hooks/`, `lib/`, `types/`) se crean con su primer archivo real. Sus responsabilidades y las reglas de desarrollo están en [AGENTS.md](AGENTS.md).
+
+## Decisiones técnicas
+
+- **Tailwind CSS v4 mediante `@tailwindcss/vite`.** La configuración va en CSS con `@theme`; no necesita `tailwind.config.js` ni PostCSS.
+- **`AGENTS.md` como única fuente de reglas.** `CLAUDE.md` lo importa, así no pueden divergir.
+- **`strict` explícito en TypeScript.** No depende del valor por defecto del compilador.
+- **Movimiento reducido en los estilos globales.** Las animaciones de Motion necesitan además `MotionConfig`.
+- **Favicon vacío.** Se mantiene hasta contar con el logotipo oficial.
