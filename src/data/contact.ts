@@ -1,12 +1,10 @@
-import type { PendingValue, Photo } from '../types/content.ts'
+import type { Photo } from '../types/content.ts'
 import { photos } from './photos.ts'
 
 interface ContactChannel {
-  id: 'address' | 'email' | 'social'
+  id: 'address' | 'social'
   label: string
-  value: PendingValue
-  /** Enlace del canal: mapa, `mailto:` o perfil. */
-  href?: string
+  links: { label: string; href: string }[]
 }
 
 export const contact: { title: string; intro: string; photo: Photo; channels: ContactChannel[] } = {
@@ -14,8 +12,23 @@ export const contact: { title: string; intro: string; photo: Photo; channels: Co
   intro: 'Escríbenos por WhatsApp y te contamos cómo empezar.',
   photo: photos.contact,
   channels: [
-    { id: 'address', label: 'Dirección', value: null },
-    { id: 'email', label: 'Correo', value: null },
-    { id: 'social', label: 'Redes sociales', value: null },
+    {
+      id: 'address',
+      label: 'Dirección',
+      links: [
+        {
+          label: 'Av. Puerto Juárez 812, 77528 Cancún, Q.R.',
+          href: 'https://www.google.com/maps/search/?api=1&query=Olympus+cross+Cancun%2C+Av.+Puerto+Ju%C3%A1rez+812%2C+77528+Canc%C3%BAn',
+        },
+      ],
+    },
+    {
+      id: 'social',
+      label: 'Redes sociales',
+      links: [
+        { label: 'Instagram', href: 'https://www.instagram.com/olympuscrosstraining/' },
+        { label: 'Facebook', href: 'https://www.facebook.com/OLYMPUSCANCUN' },
+      ],
+    },
   ],
 }
