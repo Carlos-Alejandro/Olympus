@@ -97,10 +97,14 @@ function Row({ program: { name, description, photo }, index, isActive, progress,
         <h3
           className={`relative w-fit whitespace-nowrap text-[clamp(1.75rem,0.75rem+5vw,3.5rem)] leading-none transition-[translate,opacity] duration-700 ease-out-expo lg:text-[clamp(3rem,min(4.4vw,7.5svh),6rem)] pin:max-lg:text-[clamp(1.75rem,min(10vw,5.4svh),4rem)] ${isActive ? 'pin:translate-x-3 lg:translate-x-4' : 'pin:max-lg:opacity-40'}`}
         >
-          <span className="text-outline max-lg:hidden">{name}</span>
+          <span
+            className={`text-outline transition-opacity duration-500 max-lg:hidden ${isActive ? 'opacity-0' : ''}`}
+          >
+            {name}
+          </span>
           <span
             aria-hidden="true"
-            className={`absolute inset-0 [-webkit-text-stroke:3px_var(--color-foreground)] transition-[clip-path] duration-700 ease-out-expo max-lg:hidden ${isActive ? '[clip-path:inset(-10%_-2%_-10%_0)]' : '[clip-path:inset(-10%_100%_-10%_0)]'}`}
+            className={`absolute inset-0 transition-[clip-path] duration-700 ease-out-expo max-lg:hidden ${isActive ? '[clip-path:inset(-10%_-2%_-10%_0)]' : '[clip-path:inset(-10%_100%_-10%_0)]'}`}
           >
             {name}
           </span>
