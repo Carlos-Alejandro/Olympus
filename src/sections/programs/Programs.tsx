@@ -1,44 +1,65 @@
-import { useScroll, useTransform } from 'motion/react'
-import * as m from 'motion/react-m'
-import { useRef } from 'react'
-import { PhotoFrame } from '../../components/ui/PhotoFrame.tsx'
+import { useState } from 'react'
 import { Section } from '../../components/ui/Section.tsx'
 import { programs } from '../../data/programs.ts'
-import type { Program } from '../../data/programs.ts'
 
-/** El nombre pasa de contorno a relleno según la fila cruza la pantalla. */
-function ProgramRow({ name, description, photo }: Program) {
-  const rowRef = useRef<HTMLLIElement>(null)
-  const { scrollYProgress } = useScroll({ target: rowRef, offset: ['start 0.85', 'end 0.6'] })
-  const clipPath = useTransform(scrollYProgress, [0, 1], ['inset(-10% 100% -10% 0%)', 'inset(-10% -2% -10% 0%)'])
-
-  return (
-    <li
-      ref={rowRef}
-      className="grid gap-6 border-t border-muted/30 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] md:items-center md:gap-8 lg:gap-14 lg:py-10"
-    >
-      <PhotoFrame photo={photo} className="aspect-16/10 md:aspect-4/3" />
-      <div className="flex flex-col gap-4 lg:gap-6">
-        <h3 className="relative w-fit text-[clamp(3rem,1rem+7vw,10rem)] leading-none">
-          <span className="text-outline">{name}</span>
-          <m.span aria-hidden="true" style={{ clipPath }} className="absolute inset-0 text-foreground">
-            {name}
-          </m.span>
-        </h3>
-        <p className="max-w-[46ch] text-lg leading-relaxed text-muted lg:text-xl lg:leading-relaxed">{description}</p>
-      </div>
-    </li>
-  )
-}
-
+/**
+ * Lista de programas. En escritorio, la fila señalada se rellena y cambia la fotografía grande;
+ * en móvil cada fila lleva su miniatura.
+ */
 export function Programs() {
+  const [active, setActive] = useState(0)
+
   return (
     <Section id="programas" title={programs.title} pending={programs.pending}>
-      <ul className="border-b border-muted/30">
-        {programs.items.map((program) => (
-          <ProgramRow key={program.name} {...program} />
-        ))}
-      </ul>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
+        <ul className="border-b border-muted/30">
+          {programs.items.map(({ name, description, photo }, index) => {
+            const isActive = index === active
+
+            return (
+              <li
+                key={name}
+                onPointerEnter={() => setActive(index)}
+                className="grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 border-t border-muted/30 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6 lg:grid-cols-1 lg:gap-2 lg:py-[clamp(0.5rem,1.6svh,1.5rem)]"
+              >
+                {photo && (
+                  <img {...photo} loading="lazy" className="aspect-square w-full rounded-md object-cover sm:aspect-4/3 lg:hidden" />
+                )}
+                <div
+                  className={`flex flex-col gap-1.5 transition-transform duration-700 ease-out-expo xl:flex-row xl:items-center xl:justify-between xl:gap-8 ${isActive ? 'lg:translate-x-4' : ''}`}
+                >
+                  <h3 className="relative w-fit shrink-0 text-[clamp(1.75rem,0.75rem+5vw,3.5rem)] leading-none lg:text-[clamp(3rem,min(4.4vw,7.5svh),6rem)]">
+                    <span className="text-outline max-lg:hidden">{name}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-0 transition-[clip-path] duration-700 ease-out-expo max-lg:hidden ${isActive ? '[clip-path:inset(-10%_-2%_-10%_0)]' : '[clip-path:inset(-10%_100%_-10%_0)]'}`}
+                    >
+                      {name}
+                    </span>
+                    <span className="lg:hidden">{name}</span>
+                  </h3>
+                  <p className="max-w-[46ch] text-base leading-normal text-muted xl:max-w-[32ch]">{description}</p>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+        <div aria-hidden="true" className="relative overflow-hidden rounded-md max-lg:hidden">
+          {programs.items.map(
+            ({ name, photo }, index) =>
+              photo && (
+                <img
+                  key={name}
+                  {...photo}
+                  alt=""
+                  loading="lazy"
+                  className={`absolute inset-0 size-full object-cover transition-[clip-path,scale] duration-900 ease-out-expo ${index <= active ? 'scale-100 [clip-path:inset(0)]' : 'scale-115 [clip-path:inset(100%_0_0_0)]'}`}
+                />
+              ),
+          )}
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_90%_15%,var(--color-accent),transparent_70%)] opacity-90 mix-blend-color" />
+        </div>
+      </div>
     </Section>
   )
 }
