@@ -12,7 +12,7 @@ export const about: { title: string; principles: Principle[] } = {
   principles: [
     {
       title: 'Muévete mejor',
-      description: 'Cargar, empujar, jalar y saltar, como en tu día a día.',
+      description: 'Levantar, empujar, tirar, correr y saltar: lo mismo que haces fuera del gimnasio, con mejor técnica.',
       photo: photos.aboutMovement,
     },
     {
