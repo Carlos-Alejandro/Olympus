@@ -11,8 +11,8 @@ export const about: { title: string; principles: Principle[] } = {
   title: 'Qué es el cross training',
   principles: [
     {
-      title: 'Siempre distinto',
-      description: 'Los ejercicios, las cargas y los tiempos cambian de un día a otro para que el cuerpo siga adaptándose.',
+      title: 'Cero rutina',
+      description: 'Lo que entrenas hoy no se parece a lo de mañana.',
       photo: photos.aboutVaried,
     },
     {
