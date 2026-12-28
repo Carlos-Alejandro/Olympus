@@ -1,4 +1,6 @@
 import { Menu, X } from 'lucide-react'
+import { useMotionValueEvent, useScroll } from 'motion/react'
+import * as m from 'motion/react-m'
 import { useEffect, useRef, useState } from 'react'
 import { site } from '../../data/site.ts'
 import { Button } from '../ui/Button.tsx'
@@ -6,11 +8,22 @@ import { Container } from '../ui/Container.tsx'
 import { Wordmark } from './Wordmark.tsx'
 
 const MENU_ID = 'menu-principal'
+const HEADER_HEIGHT_PX = 64
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
+  const [isHidden, setIsHidden] = useState(false)
+  const [isOverHero, setIsOverHero] = useState(true)
+  const { scrollY, scrollYProgress } = useScroll()
   const toggleRef = useRef<HTMLButtonElement>(null)
   const { navigation, primaryAction } = site
+
+  // Se oculta al bajar y vuelve al subir
+  useMotionValueEvent(scrollY, 'change', (current) => {
+    const previous = scrollY.getPrevious() ?? 0
+    setIsHidden(current > previous && current > HEADER_HEIGHT_PX * 2)
+    setIsOverHero(current < HEADER_HEIGHT_PX)
+  })
 
   useEffect(() => {
     if (!isOpen) return
@@ -28,7 +41,14 @@ export function Header() {
   const close = () => setIsOpen(false)
 
   return (
-    <header className="sticky top-0 z-10 border-b border-muted/20 bg-background">
+    <header
+      className={`fixed inset-x-0 top-0 z-10 transition-[translate,background-color] duration-500 ease-out-expo focus-within:translate-y-0 ${isHidden && !isOpen ? '-translate-y-full' : ''} ${isOverHero && !isOpen ? '' : 'bg-background'}`}
+    >
+      <m.div
+        aria-hidden="true"
+        style={{ scaleX: scrollYProgress }}
+        className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent"
+      />
       <Container>
         <div className="flex h-16 items-center justify-between gap-6">
           <Wordmark />
