@@ -6,6 +6,8 @@ import { Pending } from './Pending.tsx'
 const tones = {
   background: 'bg-background',
   surface: 'bg-surface',
+  /** Sin fondo propio: para colocar sobre una fotografía. */
+  overlay: 'relative',
   /** Sin fondo propio, con texto oscuro: para colocar sobre un panel `accent`. */
   transparent: 'relative text-background',
 }
@@ -24,9 +26,9 @@ export function Section({ id, title, intro, pending, tone = 'background', childr
   const titleId = `${id}-title`
 
   return (
-    <section id={id} aria-labelledby={titleId} className={`py-20 lg:py-28 ${tones[tone]}`}>
+    <section id={id} aria-labelledby={titleId} className={`py-14 lg:py-[clamp(3.5rem,8svh,6rem)] ${tones[tone]}`}>
       <Container>
-        <div className="flex flex-col items-start gap-5">
+        <div className="flex flex-col items-start gap-3 lg:gap-4">
           {/* El contenedor detecta la entrada: un elemento recortado por completo no cuenta como visible */}
           <m.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
             <m.h2
@@ -44,7 +46,7 @@ export function Section({ id, title, intro, pending, tone = 'background', childr
           {intro && <p className="max-w-[60ch] text-lg leading-relaxed">{intro}</p>}
           {pending && <Pending>{pending}</Pending>}
         </div>
-        <div className="mt-12 lg:mt-16">{children}</div>
+        <div className="mt-8 lg:mt-10">{children}</div>
       </Container>
     </section>
   )
