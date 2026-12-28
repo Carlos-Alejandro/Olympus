@@ -1,6 +1,7 @@
 import { Header } from '../components/layout/Header.tsx'
 import { About } from '../sections/about/About.tsx'
 import { Coaches } from '../sections/coaches/Coaches.tsx'
+import { Contact } from '../sections/contact/Contact.tsx'
 import { Facilities } from '../sections/facilities/Facilities.tsx'
 import { Hero } from '../sections/hero/Hero.tsx'
 import { Memberships } from '../sections/memberships/Memberships.tsx'
@@ -20,6 +21,7 @@ export function App() {
         <Coaches />
         <Schedule />
         <Memberships />
+        <Contact />
       </main>
     </>
   )
