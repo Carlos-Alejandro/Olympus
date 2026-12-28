@@ -1,3 +1,4 @@
+import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import { Footer } from '../components/layout/Footer.tsx'
 import { Header } from '../components/layout/Header.tsx'
 import { About } from '../sections/about/About.tsx'
@@ -12,19 +13,21 @@ import { Schedule } from '../sections/schedule/Schedule.tsx'
 /** Composición principal de la landing. Las secciones se montan dentro de <main>. */
 export function App() {
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <About />
-        <Programs />
-        <Facilities />
-        <Coaches />
-        <Schedule />
-        <Memberships />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <Header />
+        <main>
+          <Hero />
+          <About />
+          <Programs />
+          <Facilities />
+          <Coaches />
+          <Schedule />
+          <Memberships />
+          <Contact />
+        </main>
+        <Footer />
+      </MotionConfig>
+    </LazyMotion>
   )
 }
