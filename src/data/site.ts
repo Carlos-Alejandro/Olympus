@@ -1,18 +1,29 @@
-const name = 'Olympus Cross Training'
+import type { PendingValue } from '../types/content.ts'
 
-/** Enlace al chat de WhatsApp con el mensaje ya escrito. 52 es el prefijo de México. */
+const name = 'Olympus Cross Training'
+const city = 'Cancún'
+/** Dominio con `https://` y sin barra final. Sin él, el enlace compartido no muestra imagen. */
+const url: PendingValue = null as PendingValue
+
+/** 52 es el prefijo de México. */
+const WHATSAPP_ID = '529983960953'
+
+/** Enlace al chat de WhatsApp con el mensaje ya escrito. */
 export function whatsappLink(message: string) {
-  return `https://wa.me/529983960953?text=${encodeURIComponent(message)}`
+  return `https://wa.me/${WHATSAPP_ID}?text=${encodeURIComponent(message)}`
 }
 
 const whatsapp = {
   number: '998 396 0953',
+  international: `+${WHATSAPP_ID}`,
   href: whatsappLink(`Hola, quiero información para entrenar en ${name}.`),
 }
 
 export const site = {
   name,
-  city: 'Cancún',
+  city,
+  url,
+  address: { street: 'Av. Puerto Juárez 812', postalCode: '77528', city, region: 'Quintana Roo' },
   slogan: 'Forjando gladiadores',
   navigation: [
     { label: 'Nosotros', href: '#nosotros' },

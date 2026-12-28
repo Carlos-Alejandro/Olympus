@@ -1,5 +1,8 @@
 import type { Photo } from '../types/content.ts'
 import { photos } from './photos.ts'
+import { site } from './site.ts'
+
+const { street, postalCode, city } = site.address
 
 interface ContactChannel {
   id: 'address' | 'social'
@@ -17,7 +20,7 @@ export const contact: { title: string; intro: string; photo: Photo; channels: Co
       label: 'Dirección',
       links: [
         {
-          label: 'Av. Puerto Juárez 812, 77528 Cancún, Q.R.',
+          label: `${street}, ${postalCode} ${city}, Q.R.`,
           href: 'https://www.google.com/maps/search/?api=1&query=Olympus+cross+Cancun%2C+Av.+Puerto+Ju%C3%A1rez+812%2C+77528+Canc%C3%BAn',
         },
       ],
