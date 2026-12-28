@@ -77,7 +77,8 @@ Aprobada por el propietario. Los tokens viven en `src/styles/globals.css`.
 - Mobile First: estilos base para móvil y variantes `sm:`, `md:`, `lg:` para ampliar.
 - HTML semántico, un solo `h1`, jerarquía de encabezados correcta, foco visible y navegación por teclado.
 - Imágenes optimizadas, con `alt`, `width` y `height`; `loading="lazy"` fuera de la primera pantalla.
-- Movimiento reducido: `globals.css` cubre las animaciones CSS. Las de Motion se ejecutan en JavaScript, así que requieren `<MotionConfig reducedMotion="user">` en `App` desde la primera animación.
+- Movimiento reducido: `globals.css` cubre las animaciones CSS. Las de Motion pasan por `MotionConfig` en `App`. Los valores ligados al scroll o al cursor no, así que cada componente los desactiva con `useReducedMotion`.
+- Motion se carga reducido con `LazyMotion`: usa `import * as m from 'motion/react-m'`, nunca `motion.div`. Anima solo `transform`, `opacity` y `clip-path`.
 - KISS, DRY y YAGNI: la solución más simple que cumpla lo pedido.
 
 ## Antes de terminar una tarea
