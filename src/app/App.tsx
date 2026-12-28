@@ -1,7 +1,6 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import { Footer } from '../components/layout/Footer.tsx'
 import { Header } from '../components/layout/Header.tsx'
-import { SloganBand } from '../components/layout/SloganBand.tsx'
 import { WhatsAppButton } from '../components/layout/WhatsAppButton.tsx'
 import { useInitialScroll } from '../hooks/useInitialScroll.ts'
 import { About } from '../sections/about/About.tsx'
@@ -25,7 +24,6 @@ export function App() {
         <main>
           <Hero />
           <About />
-          <SloganBand />
           <Programs />
           <Facilities />
           <Community />

@@ -39,7 +39,7 @@ src/
 ├── assets/fonts/       Archivo (variable) y su licencia OFL
 ├── assets/images/      Fotos del gimnasio y de referencia
 ├── assets/logo/        Emblema, nombre y favicon en SVG
-├── components/layout/  Encabezado, menú, cinta del lema y pie de página
+├── components/layout/  Encabezado, menú y pie de página
 ├── components/ui/      Button, Container, Logo, Section, PhotoFrame y Pending
 ├── data/               Contenido, un archivo por sección
 ├── sections/           hero, about, programs, facilities, community, coaches, schedule, memberships, contact
