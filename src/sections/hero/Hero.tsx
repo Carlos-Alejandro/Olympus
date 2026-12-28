@@ -73,7 +73,7 @@ export function Hero() {
             {hero.titleLines.map((line, index) => (
               <span key={line} className="block overflow-hidden">
                 <span
-                  className={`block w-fit animate-line-up ${lineStyles[index]}`}
+                  className={`block w-fit animate-line-up whitespace-nowrap ${lineStyles[index]}`}
                   style={{ animationDelay: `${350 + index * 110}ms` }}
                 >
                   {line}{' '}
