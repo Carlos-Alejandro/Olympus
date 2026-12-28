@@ -6,6 +6,9 @@ import communityCrew from '../assets/images/community-crew.webp'
 import communityFamily from '../assets/images/community-family.webp'
 import communityTeam from '../assets/images/community-team.webp'
 import contact from '../assets/images/contact.webp'
+import facilityBarbell from '../assets/images/facility-barbell.webp'
+import facilityFloor from '../assets/images/facility-floor.webp'
+import facilityRings from '../assets/images/facility-rings.webp'
 import mural from '../assets/images/mural.webp'
 import programConditioning from '../assets/images/program-conditioning.webp'
 import programGymnastics from '../assets/images/program-gymnastics.webp'
@@ -27,6 +30,9 @@ export const photos = {
   programStrength: { src: programStrength, alt: 'Persona a punto de levantar una pesa rusa del suelo', width: 1000, height: 750 },
   programWeightlifting: { src: programWeightlifting, alt: 'Atleta con una barra cargada sobre los hombros', width: 1000, height: 750 },
   programGymnastics: { src: programGymnastics, alt: 'Atleta sostenida en las anillas', width: 1000, height: 750 },
-  programConditioning: { src: programConditioning, alt: 'Pesas rusas sobre el suelo de un gimnasio', width: 1600, height: 1067 },
+  programConditioning: { src: programConditioning, alt: 'Grupo de entrenamiento chocando las manos', width: 1000, height: 750 },
+  facilityFloor: { src: facilityFloor, alt: 'Pesas rusas sobre el suelo de un gimnasio', width: 1600, height: 1067 },
+  facilityBarbell: { src: facilityBarbell, alt: 'Disco montado en una barra apoyada en el suelo', width: 900, height: 1200 },
+  facilityRings: { src: facilityRings, alt: 'Anillas y cuerdas colgadas del techo de una nave', width: 900, height: 1200 },
   contact: { src: contact, alt: '', width: 1600, height: 1067 },
 } satisfies Record<string, Photo>

@@ -7,7 +7,9 @@ import { About } from '../sections/about/About.tsx'
 import { Coaches } from '../sections/coaches/Coaches.tsx'
 import { Community } from '../sections/community/Community.tsx'
 import { Contact } from '../sections/contact/Contact.tsx'
+import { Facilities } from '../sections/facilities/Facilities.tsx'
 import { Hero } from '../sections/hero/Hero.tsx'
+import { Memberships } from '../sections/memberships/Memberships.tsx'
 import { Programs } from '../sections/programs/Programs.tsx'
 import { Schedule } from '../sections/schedule/Schedule.tsx'
 
@@ -23,9 +25,11 @@ export function App() {
           <Hero />
           <About />
           <Programs />
+          <Facilities />
           <Community />
           <Coaches />
           <Schedule />
+          <Memberships />
           <Contact />
         </main>
         <Footer />

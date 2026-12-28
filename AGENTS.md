@@ -16,7 +16,7 @@ Landing page oficial del gimnasio Olympus Cross Training. Este repositorio es ex
 - Interfaz siempre en español.
 - No inventes información, precios, horarios, testimonios ni datos del gimnasio. Si falta un dato, pídelo y déjalo en `null` o vacío en `data/`: la interfaz lo muestra con `components/ui/Pending.tsx`. No debe quedar ninguno al publicar.
 - Cada dato o idea aparece una sola vez en la landing. Una sección sin información real no se publica: se quita hasta tenerla.
-- Membresías e instalaciones se retiraron por falta de precios y de fotos propias. Vuelven cuando el propietario los entregue.
+- Excepción aprobada por el propietario: membresías e instalaciones se quedan con el aviso de provisional hasta que entregue precios y fotos.
 - Sin backend, autenticación, PWA ni base de datos.
 - Sin enrutador ni estado global salvo necesidad justificada.
 - No elimines archivos sin verificar antes su propósito.
@@ -33,7 +33,7 @@ React, TypeScript, Vite, Tailwind CSS v4, Lucide React, Motion y ESLint. Las ver
 | `assets/` | Imágenes, logotipos y fuentes |
 | `components/ui/` | Componentes visuales reutilizables |
 | `components/layout/` | Encabezado, navegación y pie de página |
-| `sections/<nombre>/` | Secciones independientes: hero, about, programs, community, coaches, schedule, contact |
+| `sections/<nombre>/` | Secciones independientes: hero, about, programs, facilities, community, coaches, schedule, memberships, contact |
 | `data/` | Contenido centralizado del gimnasio |
 | `hooks/` | Lógica reutilizable de React |
 | `lib/` | Funciones auxiliares |

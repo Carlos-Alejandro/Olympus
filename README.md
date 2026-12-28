@@ -2,7 +2,7 @@
 
 Landing page oficial de Olympus Cross Training. Presenta el gimnasio, fortalece su presencia digital y atrae nuevos clientes.
 
-**Estado:** landing completa en estructura y diseño. Faltan el nombre del coach y fotos propias en la portada, «nosotros», «entrenamiento» y contacto. No hay secciones de membresías ni de instalaciones hasta tener precios y fotos reales.
+**Estado:** landing completa en estructura y diseño. Faltan precios, el nombre del coach y fotos propias en la portada, «nosotros», «entrenamiento», «instalaciones» y contacto.
 
 ## Requisitos
 
@@ -43,7 +43,7 @@ src/
 ├── components/ui/      Button, Container, Logo, Section, PhotoFrame y Pending
 ├── hooks/              Scroll inicial y pasos de las secciones fijas
 ├── data/               Contenido, un archivo por sección
-├── sections/           hero, about, programs, community, coaches, schedule, contact
+├── sections/           hero, about, programs, facilities, community, coaches, schedule, memberships, contact
 ├── styles/globals.css  Tailwind, estilos base y tokens
 ├── types/content.ts    Tipos compartidos del contenido
 └── main.tsx            Punto de entrada
@@ -58,6 +58,8 @@ Los datos sin confirmar están en `null` o vacíos en `src/data/` y la página l
 | Archivo | Falta |
 | --- | --- |
 | `programs.ts` | Sustituir las fotos de referencia |
+| `facilities.ts` | Confirmar zonas y añadir fotografías |
+| `memberships.ts` | Confirmar planes y precios |
 | `coaches.ts` | Nombre y especialidad |
 
 ## Decisiones técnicas
@@ -87,5 +89,8 @@ Los datos sin confirmar están en `null` o vacíos en `src/data/` y la página l
 | `program-strength.webp` | [HamZa NOUASRIA](https://unsplash.com/photos/a-person-holding-a-kettle-in-a-gym-IlKTS8NCR7U) |
 | `program-weightlifting.webp` | [Cindy Koops](https://unsplash.com/photos/grayscale-photo-of-man-lifting-barbell-NBCuJtqgGX8) |
 | `program-gymnastics.webp` | [Sushil Ghimire](https://unsplash.com/photos/woman-doing-workout-nLQ-BEkvjZE) |
-| `program-conditioning.webp` | [Ambitious Studio* Rick Barrett](https://unsplash.com/photos/person-in-black-leather-shoes-standing-on-gray-asphalt-road-g_bglWB48JA) |
+| `program-conditioning.webp` | [Sum Sum](https://unsplash.com/photos/diverse-group-of-people-giving-high-fives-in-a-gym-E86EapzRN6Y) |
+| `facility-floor.webp` | [Ambitious Studio* Rick Barrett](https://unsplash.com/photos/person-in-black-leather-shoes-standing-on-gray-asphalt-road-g_bglWB48JA) |
+| `facility-barbell.webp` | [Rodrigo Rodrigues WOLF Λ R T](https://unsplash.com/photos/a-close-up-of-a-barbell-weight-on-a-gym-floor-feR_xwPVfmI) |
+| `facility-rings.webp` | [Ricardo Henri](https://unsplash.com/photos/a-building-with-a-bunch-of-ropes-hanging-from-its-ceiling-T8oxamjfNKQ) |
 | `contact.webp` | [Herbert Goetsch](https://unsplash.com/photos/time-lapse-photography-of-persons-hand-with-powder-jybQOCm2jXo) |
