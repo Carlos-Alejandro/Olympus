@@ -72,7 +72,7 @@ Los datos sin confirmar están en `null` o vacíos en `src/data/` y la página l
 - **`strict` explícito en TypeScript.** No depende del valor por defecto del compilador.
 - **Movimiento reducido en los estilos globales.** `MotionConfig` y `useReducedMotion` cubren las de Motion.
 - **Espera a la tipografía.** `main.tsx` monta la página cuando carga Archivo, con un máximo de 3 segundos. Con la fuente del sistema el titular ocupa más líneas y la portada salta.
-- **Horarios.** `data/schedule.ts` guarda el horario de apertura publicado en Google, no la hora de cada clase.
+- **Horarios.** `data/schedule.ts` guarda el horario de apertura publicado en Google. El gimnasio confirmó que hay clase cada hora de lunes a viernes, la última a las 8 p. m.
 - **Logotipo.** Vectorizado a partir de la imagen original. `Logo` lo usa como máscara CSS para teñirlo con cualquier color de la paleta.
 - **Animaciones.** La entrada de la hero es CSS. Las ligadas al scroll usan Motion con `LazyMotion` para cargar solo lo necesario.
 - **Fuente alojada en el proyecto.** Archivo es un solo archivo variable de 100 kB, sin peticiones a terceros ni dependencias. Se precarga en `index.html`.
