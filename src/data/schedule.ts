@@ -1,10 +1,10 @@
 import type { Photo } from '../types/content.ts'
 import { photos } from './photos.ts'
 
-interface ScheduleDay {
+interface OpeningHours {
   day: string
-  /** Hora de inicio de cada clase, por ejemplo `['07:00', '19:00']`. La de fin se calcula. */
-  classes: string[]
+  hours: string
+  note?: string
 }
 
 interface Schedule {
@@ -13,9 +13,8 @@ interface Schedule {
   classMinutes: number
   whatsappMessage: string
   photo: Photo
-  pending?: string
-  /** Vacío hasta confirmar las horas: la tabla solo aparece cuando hay datos. */
-  days: ScheduleDay[]
+  /** Horario de apertura, no de cada clase. */
+  openingHours: OpeningHours[]
 }
 
 export const schedule: Schedule = {
@@ -24,6 +23,9 @@ export const schedule: Schedule = {
   classMinutes: 60,
   whatsappMessage: 'Hola, quiero conocer los horarios de clase de Olympus CrossFit.',
   photo: photos.schedule,
-  pending: 'Horas de clase por confirmar',
-  days: [],
+  openingHours: [
+    { day: 'Lunes a viernes', hours: '7 a. m. a 9 p. m.' },
+    { day: 'SábadoWOD', hours: '5 p. m.', note: 'Solo algunos sábados. Pregunta si hay esta semana.' },
+    { day: 'Domingo', hours: 'Cerrado' },
+  ],
 }
