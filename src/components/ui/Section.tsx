@@ -1,3 +1,4 @@
+import * as m from 'motion/react-m'
 import type { ReactNode } from 'react'
 import { Container } from './Container.tsx'
 import { Pending } from './Pending.tsx'
@@ -25,9 +26,20 @@ export function Section({ id, title, intro, pending, tone = 'background', childr
     <section id={id} aria-labelledby={titleId} className={`py-20 lg:py-28 ${tones[tone]}`}>
       <Container>
         <div className="flex flex-col items-start gap-5">
-          <h2 id={titleId} className="text-title">
-            {title}
-          </h2>
+          {/* El contenedor detecta la entrada: un elemento recortado por completo no cuenta como visible */}
+          <m.div initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+            <m.h2
+              id={titleId}
+              className="text-title"
+              variants={{
+                hidden: { clipPath: 'inset(-10% 0% 110% 0%)', y: 48 },
+                visible: { clipPath: 'inset(-10% 0% -10% 0%)', y: 0 },
+              }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {title}
+            </m.h2>
+          </m.div>
           {intro && <p className="max-w-[60ch] text-lg leading-relaxed">{intro}</p>}
           {pending && <Pending>{pending}</Pending>}
         </div>
