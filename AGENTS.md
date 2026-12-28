@@ -1,6 +1,6 @@
-# Reglas del proyecto: Olympus CrossFit
+# Reglas del proyecto: Olympus Cross Training
 
-Landing page oficial del gimnasio Olympus CrossFit. Este repositorio es exclusivamente para esa landing.
+Landing page oficial del gimnasio Olympus Cross Training. Este repositorio es exclusivamente para esa landing.
 
 `CLAUDE.md` importa este archivo. Edita las reglas solo aquí.
 

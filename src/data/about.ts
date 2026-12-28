@@ -8,7 +8,7 @@ export interface Principle {
 }
 
 export const about: { title: string; intro: string; principles: Principle[] } = {
-  title: 'Qué es entrenar CrossFit',
+  title: 'Qué es el cross training',
   intro:
     'Un método de entrenamiento que combina fuerza, gimnasia y resistencia. Se practica en grupo y con la guía de un coach.',
   principles: [

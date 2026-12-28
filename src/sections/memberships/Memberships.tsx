@@ -5,7 +5,7 @@ import { Pending } from '../../components/ui/Pending.tsx'
 import { Section } from '../../components/ui/Section.tsx'
 import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon.tsx'
 import { memberships } from '../../data/memberships.ts'
-import { whatsappLink } from '../../data/site.ts'
+import { site, whatsappLink } from '../../data/site.ts'
 
 /** Guarda la posición del cursor en la tarjeta para que la luz lo siga. */
 function followLight(event: PointerEvent<HTMLLIElement>) {
@@ -41,7 +41,7 @@ export function Memberships() {
                   {price ?? <Pending>Precio por confirmar</Pending>}
                 </p>
                 <Button
-                  href={whatsappLink(`Hola, quiero información sobre la membresía «${name}» de Olympus CrossFit.`)}
+                  href={whatsappLink(`Hola, quiero información sobre la membresía «${name}» de ${site.name}.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   variant="secondary"

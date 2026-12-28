@@ -1,5 +1,6 @@
 import type { Photo } from '../types/content.ts'
 import { photos } from './photos.ts'
+import { site } from './site.ts'
 
 interface OpeningHours {
   day: string
@@ -21,7 +22,7 @@ export const schedule: Schedule = {
   title: 'Tu clase dura 1 hora',
   description: 'Sesenta minutos por clase, de principio a fin.',
   classMinutes: 60,
-  whatsappMessage: 'Hola, quiero conocer los horarios de clase de Olympus CrossFit.',
+  whatsappMessage: `Hola, quiero conocer los horarios de clase de ${site.name}.`,
   photo: photos.schedule,
   openingHours: [
     { day: 'Lunes a viernes', hours: '7 a. m. a 9 p. m.' },

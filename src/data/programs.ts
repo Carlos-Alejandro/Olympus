@@ -17,7 +17,7 @@ export const programs: { title: string; pending?: string; items: Program[] } = {
       photo: photos.programFundamentals,
     },
     {
-      name: 'CrossFit',
+      name: 'Cross Training',
       description: 'La clase en grupo: calentamiento, trabajo de fuerza o técnica y el entrenamiento del día.',
       photo: photos.programCrossfit,
     },

@@ -1,6 +1,6 @@
-# Olympus CrossFit
+# Olympus Cross Training
 
-Landing page oficial de Olympus CrossFit. Presenta el gimnasio, fortalece su presencia digital y atrae nuevos clientes.
+Landing page oficial de Olympus Cross Training. Presenta el gimnasio, fortalece su presencia digital y atrae nuevos clientes.
 
 **Estado:** landing completa en estructura y diseño. Faltan precios, el nombre del coach y fotos propias de algunas secciones.
 

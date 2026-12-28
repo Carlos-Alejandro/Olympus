@@ -74,7 +74,7 @@ function Row({ program: { name, description, photo }, index, isActive, progress,
   return (
     <li
       onPointerEnter={onActivate}
-      className="grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1.5 border-t border-muted/30 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-6 lg:grid-cols-1 lg:py-[clamp(0.5rem,1.6svh,1.5rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,32ch)] xl:gap-x-8 pin:max-lg:grid-cols-1 pin:max-lg:py-[1.1svh]"
+      className="grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1.5 border-t border-muted/30 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-6 lg:grid-cols-1 lg:py-[clamp(0.5rem,1.6svh,1.5rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,26ch)] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,32ch)] xl:gap-x-8 pin:max-lg:grid-cols-1 pin:max-lg:py-[1.1svh]"
     >
       <m.div
         aria-hidden="true"
@@ -95,12 +95,12 @@ function Row({ program: { name, description, photo }, index, isActive, progress,
         transition={{ duration: 0.9, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
       >
         <h3
-          className={`relative w-fit text-[clamp(1.75rem,0.75rem+5vw,3.5rem)] leading-none transition-[translate,opacity] duration-700 ease-out-expo lg:text-[clamp(3rem,min(4.4vw,7.5svh),6rem)] pin:max-lg:text-[clamp(1.75rem,min(10vw,5.4svh),4rem)] ${isActive ? 'pin:translate-x-3 lg:translate-x-4' : 'pin:max-lg:opacity-40'}`}
+          className={`relative w-fit whitespace-nowrap text-[clamp(1.75rem,0.75rem+5vw,3.5rem)] leading-none transition-[translate,opacity] duration-700 ease-out-expo lg:text-[clamp(3rem,min(4.4vw,7.5svh),6rem)] pin:max-lg:text-[clamp(1.75rem,min(10vw,5.4svh),4rem)] ${isActive ? 'pin:translate-x-3 lg:translate-x-4' : 'pin:max-lg:opacity-40'}`}
         >
           <span className="text-outline max-lg:hidden">{name}</span>
           <span
             aria-hidden="true"
-            className={`absolute inset-0 transition-[clip-path] duration-700 ease-out-expo max-lg:hidden ${isActive ? '[clip-path:inset(-10%_-2%_-10%_0)]' : '[clip-path:inset(-10%_100%_-10%_0)]'}`}
+            className={`absolute inset-0 [-webkit-text-stroke:3px_var(--color-foreground)] transition-[clip-path] duration-700 ease-out-expo max-lg:hidden ${isActive ? '[clip-path:inset(-10%_-2%_-10%_0)]' : '[clip-path:inset(-10%_100%_-10%_0)]'}`}
           >
             {name}
           </span>

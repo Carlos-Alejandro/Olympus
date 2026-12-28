@@ -69,18 +69,27 @@ export function Hero() {
           className="relative flex flex-col gap-7"
           style={reducedMotion ? undefined : { y: contentY, opacity: contentOpacity }}
         >
-          <h1 id="inicio-title" className="text-display">
-            {hero.titleLines.map((line, index) => (
-              <span key={line} className="block overflow-hidden">
-                <span
-                  className={`block w-fit animate-line-up whitespace-nowrap ${lineStyles[index]}`}
-                  style={{ animationDelay: `${350 + index * 110}ms` }}
-                >
-                  {line}{' '}
+          <div className="flex flex-col gap-3 lg:gap-4">
+            {/* En móvil cae sobre la zona clara de la foto: lleva fondo propio */}
+            <p
+              className="w-fit animate-fade-up rounded-sm bg-background/80 px-2.5 py-1 text-base font-semibold lg:bg-transparent lg:p-0 lg:text-xl"
+              style={{ animationDelay: '250ms' }}
+            >
+              {site.name}, {site.city}
+            </p>
+            <h1 id="inicio-title" className="text-display">
+              {hero.titleLines.map((line, index) => (
+                <span key={line} className="block overflow-hidden">
+                  <span
+                    className={`block w-fit animate-line-up whitespace-nowrap ${lineStyles[index]}`}
+                    style={{ animationDelay: `${350 + index * 110}ms` }}
+                  >
+                    {line}{' '}
+                  </span>
                 </span>
-              </span>
-            ))}
-          </h1>
+              ))}
+            </h1>
+          </div>
           <p
             className="max-w-[46ch] animate-fade-up text-lg leading-relaxed lg:text-xl lg:leading-relaxed"
             style={{ animationDelay: '900ms' }}

@@ -48,6 +48,7 @@ export function Contact() {
                     <Icon aria-hidden="true" className="size-5 shrink-0" />
                     {label}
                   </dt>
+                  {id === 'address' && <dd className="mt-1 text-lg font-bold">{site.name}</dd>}
                   <dd className="flex flex-wrap gap-x-6 text-lg">
                     {links.map((link) => (
                       <a
