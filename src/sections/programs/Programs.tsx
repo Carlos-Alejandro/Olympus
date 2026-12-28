@@ -67,21 +67,16 @@ function Row({ program: { name, description, photo }, index, isActive }: RowProp
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 0.9, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
       >
+        {/* En escritorio, la copia rellena barre el contorno */}
         <h3
-          className={`relative w-fit whitespace-nowrap text-[clamp(1.75rem,0.75rem+5vw,3.5rem)] leading-none transition-[translate,opacity] duration-700 ease-out-expo lg:text-[clamp(3rem,min(4.4vw,7.5svh),6rem)] pin:max-lg:text-[clamp(1.75rem,min(10vw,5.4svh),4rem)] ${isActive ? 'pin:translate-x-3 lg:translate-x-4' : 'pin:max-lg:opacity-40'}`}
+          data-text={name}
+          className={`relative w-fit whitespace-nowrap text-[clamp(1.75rem,0.75rem+5vw,3.5rem)] leading-none transition-[translate,opacity] duration-700 ease-out-expo lg:text-[clamp(3rem,min(4.4vw,7.5svh),6rem)] pin:max-lg:text-[clamp(1.75rem,min(10vw,5.4svh),4rem)] lg:text-copy [&::after]:transition-[clip-path] [&::after]:duration-700 [&::after]:ease-out-expo ${isActive ? 'pin:translate-x-3 lg:translate-x-4 [&::after]:[clip-path:inset(-10%_-2%_-10%_0)]' : 'pin:max-lg:opacity-40 [&::after]:[clip-path:inset(-10%_100%_-10%_0)]'}`}
         >
           <span
-            className={`text-outline transition-opacity duration-500 max-lg:hidden ${isActive ? 'opacity-0' : ''}`}
+            className={`transition-opacity duration-500 lg:text-outline ${isActive ? 'lg:opacity-0' : ''}`}
           >
             {name}
           </span>
-          <span
-            aria-hidden="true"
-            className={`absolute inset-0 transition-[clip-path] duration-700 ease-out-expo max-lg:hidden ${isActive ? '[clip-path:inset(-10%_-2%_-10%_0)]' : '[clip-path:inset(-10%_100%_-10%_0)]'}`}
-          >
-            {name}
-          </span>
-          <span className="lg:hidden">{name}</span>
         </h3>
       </m.div>
       {/* Con la escena fija y sin sitio al lado, las descripciones comparten el hueco bajo la lista */}

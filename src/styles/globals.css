@@ -143,3 +143,13 @@
   -webkit-text-stroke: 3px var(--color-foreground);
   paint-order: stroke fill;
 }
+
+/* Copia de `data-text` encima del texto, solo visual: no se repite para buscadores ni lectores de pantalla */
+@utility text-copy {
+  &::after {
+    position: absolute;
+    inset: 0;
+    content: attr(data-text);
+    content: attr(data-text) / '';
+  }
+}
