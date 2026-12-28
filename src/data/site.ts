@@ -1,9 +1,11 @@
-/** Mensaje con el que se abre el chat. */
-const whatsappMessage = 'Hola, quiero información para entrenar en Olympus CrossFit.'
+/** Enlace al chat de WhatsApp con el mensaje ya escrito. 52 es el prefijo de México. */
+export function whatsappLink(message: string) {
+  return `https://wa.me/529982210316?text=${encodeURIComponent(message)}`
+}
+
 const whatsapp = {
   number: '998 221 0316',
-  // 52 es el prefijo de México
-  href: `https://wa.me/529982210316?text=${encodeURIComponent(whatsappMessage)}`,
+  href: whatsappLink('Hola, quiero información para entrenar en Olympus CrossFit.'),
 }
 
 export const site = {

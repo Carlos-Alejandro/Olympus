@@ -1,7 +1,10 @@
 import type { PointerEvent } from 'react'
+import { Button } from '../../components/ui/Button.tsx'
 import { Pending } from '../../components/ui/Pending.tsx'
 import { Section } from '../../components/ui/Section.tsx'
+import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon.tsx'
 import { memberships } from '../../data/memberships.ts'
+import { whatsappLink } from '../../data/site.ts'
 
 /** Guarda la posición del cursor en la tarjeta para que la luz lo siga. */
 function followLight(event: PointerEvent<HTMLLIElement>) {
@@ -26,11 +29,22 @@ export function Memberships() {
               className="absolute inset-0 bg-[radial-gradient(26rem_circle_at_var(--x,50%)_var(--y,0%),var(--color-accent),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-25"
             />
             <div className="relative flex h-full flex-col gap-4 lg:min-h-72">
-              <h3 className="text-heading">{name}</h3>
-              <p className="text-lg leading-relaxed">{description}</p>
+              <h3 className="text-heading xl:text-[clamp(2.5rem,3.2vw,5rem)]">{name}</h3>
+              <p className="max-w-[34ch] text-lg leading-relaxed">{description}</p>
               <p className="mt-auto pt-4 text-3xl font-bold tabular-nums">
                 {price ?? <Pending>Precio por confirmar</Pending>}
               </p>
+              <Button
+                href={whatsappLink(`Hola, quiero información sobre la membresía «${name}» de Olympus CrossFit.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="secondary"
+                aria-label={`Preguntar por WhatsApp por la membresía ${name}`}
+                className="mt-2"
+              >
+                <WhatsAppIcon className="size-5" />
+                Preguntar
+              </Button>
             </div>
           </li>
         ))}
