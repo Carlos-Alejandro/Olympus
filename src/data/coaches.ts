@@ -11,8 +11,8 @@ interface Coach {
 
 /** El gimnasio tiene un solo coach. */
 export const coach: Coach = {
-  title: 'Un coach, toda tu atención',
-  intro: 'La misma persona dirige cada clase, conoce tu nivel y corrige tu técnica.',
+  title: 'Tu coach en cada clase',
+  intro: 'Conoce tu nivel y corrige tu técnica.',
   name: null,
   specialty: null,
   photo: photos.coach,

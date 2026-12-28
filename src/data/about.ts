@@ -7,10 +7,8 @@ export interface Principle {
   photo: Photo
 }
 
-export const about: { title: string; intro: string; principles: Principle[] } = {
+export const about: { title: string; principles: Principle[] } = {
   title: 'Qué es el cross training',
-  intro:
-    'Un método de entrenamiento que combina fuerza, gimnasia y resistencia. Se practica en grupo y con la guía de un coach.',
   principles: [
     {
       title: 'Siempre distinto',
@@ -24,7 +22,7 @@ export const about: { title: string; intro: string; principles: Principle[] } = 
     },
     {
       title: 'A tu medida',
-      description: 'El peso, las repeticiones y el movimiento se ajustan a cada persona. El entrenamiento es el mismo; la exigencia, la tuya.',
+      description: 'La clase es la misma para todos; el peso y las repeticiones se ajustan a tu nivel.',
       photo: photos.aboutScaled,
     },
   ],

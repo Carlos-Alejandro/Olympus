@@ -7,12 +7,9 @@ export function About() {
   const reducedMotion = useReducedMotion()
 
   const heading = (
-    <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-12 lg:flex-col lg:gap-4">
-      <h2 id="nosotros-title" className="text-heading xl:text-5xl">
-        {about.title}
-      </h2>
-      <p className="max-w-[46ch] text-base leading-relaxed lg:text-lg lg:leading-relaxed">{about.intro}</p>
-    </div>
+    <h2 id="nosotros-title" className="text-heading xl:text-5xl">
+      {about.title}
+    </h2>
   )
 
   return (

@@ -4,32 +4,25 @@ import { photos } from './photos.ts'
 export interface Program {
   name: string
   description: string
-  photo: Photo | null
+  photo: Photo
 }
 
+/** Lo que se trabaja dentro de la clase. No son clases ni planes aparte. */
 export const programs: { title: string; pending?: string; items: Program[] } = {
-  title: 'Programas',
-  pending: 'Programas provisionales y fotos de referencia',
+  title: 'Qué entrenamos',
+  pending: 'Fotos de referencia',
   items: [
-    {
-      name: 'Fundamentos',
-      description: 'La técnica de los movimientos básicos, paso a paso, para empezar con seguridad.',
-      photo: photos.programFundamentals,
-    },
-    {
-      name: 'Cross Training',
-      description: 'La clase en grupo: calentamiento, trabajo de fuerza o técnica y el entrenamiento del día.',
-      photo: photos.programCrossfit,
-    },
+    { name: 'Fuerza', description: 'Levantar y cargar peso con barra y pesas rusas.', photo: photos.programStrength },
     {
       name: 'Halterofilia',
-      description: 'Arrancada y envión, los dos levantamientos olímpicos con barra.',
+      description: 'Arrancada y envión, los dos levantamientos olímpicos.',
       photo: photos.programWeightlifting,
     },
     {
       name: 'Gimnásticos',
-      description: 'Control del propio peso: dominadas, fondos, anillas y paradas de manos.',
+      description: 'Control de tu propio peso: dominadas, fondos y anillas.',
       photo: photos.programGymnastics,
     },
+    { name: 'Resistencia', description: 'Series cortas contra el reloj.', photo: photos.programConditioning },
   ],
 }

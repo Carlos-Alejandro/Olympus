@@ -6,8 +6,6 @@ import { Pending } from './Pending.tsx'
 const tones = {
   background: 'bg-background',
   surface: 'bg-surface',
-  /** Sin fondo propio: para colocar sobre una fotografía. */
-  overlay: 'relative',
   /** Sin fondo propio, con texto oscuro: para colocar sobre un panel `accent`. */
   transparent: 'relative text-background',
 }

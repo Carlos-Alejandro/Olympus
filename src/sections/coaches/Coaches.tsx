@@ -1,12 +1,9 @@
 import { useReducedMotion, useScroll, useTransform } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useRef } from 'react'
-import { Button } from '../../components/ui/Button.tsx'
 import { Container } from '../../components/ui/Container.tsx'
 import { Pending } from '../../components/ui/Pending.tsx'
-import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon.tsx'
 import { coach } from '../../data/coaches.ts'
-import { site } from '../../data/site.ts'
 
 /** Presentación del coach: fotografía a sangre y titular que se ilumina palabra a palabra. */
 export function Coaches() {
@@ -50,10 +47,6 @@ export function Coaches() {
             )}
             {coach.specialty && <p className="text-lg text-muted">{coach.specialty}</p>}
           </div>
-          <Button href={site.primaryAction.href} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
-            <WhatsAppIcon className="size-5" />
-            {site.primaryAction.label}
-          </Button>
         </div>
       </Container>
     </section>

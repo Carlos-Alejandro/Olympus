@@ -9,7 +9,7 @@ interface ContactChannel {
 
 export const contact: { title: string; intro: string; photo: Photo; channels: ContactChannel[] } = {
   title: 'Ven a entrenar',
-  intro: 'Escríbenos por WhatsApp y te contamos cómo empezar.',
+  intro: 'Escríbenos por WhatsApp: te decimos precios y cómo empezar.',
   photo: photos.contact,
   channels: [
     {

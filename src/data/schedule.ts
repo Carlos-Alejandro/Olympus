@@ -1,32 +1,21 @@
-import type { Photo } from '../types/content.ts'
-import { photos } from './photos.ts'
 import { site } from './site.ts'
 
 interface OpeningHours {
-  day: string
+  label: string
+  /** Días de la semana que abarca, de 0 (domingo) a 6 (sábado). */
+  weekdays: number[]
   hours: string
   note?: string
 }
 
-interface Schedule {
-  title: string
-  description: string
-  classMinutes: number
-  whatsappMessage: string
-  photo: Photo
-  /** Horario de apertura, no de cada clase. */
-  openingHours: OpeningHours[]
-}
-
-export const schedule: Schedule = {
-  title: 'Tu clase dura 1 hora',
-  description: 'Sesenta minutos por clase, de principio a fin.',
-  classMinutes: 60,
-  whatsappMessage: `Hola, quiero conocer los horarios de clase de ${site.name}.`,
-  photo: photos.schedule,
+/** Horario de apertura, no de cada clase. */
+export const schedule: { title: string; intro: string; whatsappMessage: string; openingHours: OpeningHours[] } = {
+  title: 'Horarios',
+  intro: 'Cada clase dura 1 hora.',
+  whatsappMessage: `Hola, ¿a qué horas hay clase en ${site.name}?`,
   openingHours: [
-    { day: 'Lunes a viernes', hours: '7 a. m. a 9 p. m.' },
-    { day: 'SábadoWOD', hours: '5 p. m.', note: 'Solo algunos sábados. Pregunta si hay esta semana.' },
-    { day: 'Domingo', hours: 'Cerrado' },
+    { label: 'Lunes a viernes', weekdays: [1, 2, 3, 4, 5], hours: '7 a. m. a 9 p. m.' },
+    { label: 'Sábado', weekdays: [6], hours: '5 p. m.', note: 'Sabawod, solo algunas semanas.' },
+    { label: 'Domingo', weekdays: [0], hours: 'Cerrado' },
   ],
 }
