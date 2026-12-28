@@ -37,7 +37,7 @@ Arquitectura orientada a secciones: cada sección de la landing es independiente
 src/
 ├── app/App.tsx         Composición principal
 ├── assets/fonts/       Archivo (variable) y su licencia OFL
-├── assets/images/      Renders 3D de barra y discos
+├── assets/images/      Fotos de referencia y renders 3D de barra y discos
 ├── components/layout/  Encabezado, menú y pie de página
 ├── components/ui/      Button, Container, Section, PhotoFrame y Pending
 ├── data/               Contenido, un archivo por sección
@@ -73,3 +73,24 @@ Los datos sin confirmar están en `null` o vacíos en `src/data/` y la página l
 - **Fuente alojada en el proyecto.** Archivo es un solo archivo variable de 100 kB, sin peticiones a terceros ni dependencias. Se precarga en `index.html`.
 - **Paleta cerrada.** Los colores por defecto de Tailwind están anulados para que solo se use la paleta aprobada.
 - **Favicon vacío.** Se mantiene hasta contar con el logotipo oficial.
+
+## Fotografías de referencia
+
+Son provisionales y no muestran el gimnasio. Proceden de Unsplash, con [licencia gratuita](https://unsplash.com/license) que permite uso comercial. Se recortaron y pasaron a blanco y negro.
+
+| Archivo | Autoría |
+| --- | --- |
+| `hero-desktop.webp` | [Sven Mieke](https://unsplash.com/photos/woman-lifting-barbell-jO6vBWX9h9Y) |
+| `hero-mobile.webp` | [Sven Mieke](https://unsplash.com/photos/woman-lifting-barbell-jO6vBWX9h9Y) |
+| `program-fundamentals.webp` | [HamZa NOUASRIA](https://unsplash.com/photos/a-person-holding-a-kettle-in-a-gym-IlKTS8NCR7U) |
+| `program-crossfit.webp` | [Sum Sum](https://unsplash.com/photos/diverse-group-of-people-giving-high-fives-in-a-gym-E86EapzRN6Y) |
+| `program-weightlifting.webp` | [Cindy Koops](https://unsplash.com/photos/grayscale-photo-of-man-lifting-barbell-NBCuJtqgGX8) |
+| `program-gymnastics.webp` | [Sushil Ghimire](https://unsplash.com/photos/woman-doing-workout-nLQ-BEkvjZE) |
+| `facility-floor.webp` | [Ambitious Studio* Rick Barrett](https://unsplash.com/photos/person-in-black-leather-shoes-standing-on-gray-asphalt-road-g_bglWB48JA) |
+| `facility-barbell.webp` | [Rodrigo Rodrigues WOLF Λ R T](https://unsplash.com/photos/a-close-up-of-a-barbell-weight-on-a-gym-floor-feR_xwPVfmI) |
+| `facility-rings.webp` | [Ricardo Henri](https://unsplash.com/photos/a-building-with-a-bunch-of-ropes-hanging-from-its-ceiling-T8oxamjfNKQ) |
+| `coach-1.webp` | [Alora Griffiths](https://unsplash.com/photos/woman-carrying-barbell-aVrZMPgN_Vg) |
+| `coach-2.webp` | [Domagoj Ćosić](https://unsplash.com/photos/man-in-blue-shirt-carrying-black-dumbbells-cLWyv4YTbJw) |
+| `coach-3.webp` | [John Arano](https://unsplash.com/photos/woman-doing-weight-lifting-h4i9G-de7Po) |
+| `schedule.webp` | [Venti Views](https://unsplash.com/photos/woman-in-black-long-sleeve-shirt-holding-red-stick-j-Ou5YvdXFQ) |
+| `contact.webp` | [Herbert Goetsch](https://unsplash.com/photos/time-lapse-photography-of-persons-hand-with-powder-jybQOCm2jXo) |

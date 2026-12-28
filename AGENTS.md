@@ -68,9 +68,12 @@ Aprobada por el propietario. Los tokens viven en `src/styles/globals.css`.
 - Sobre `accent`, el texto va en `background`. Nunca blanco sobre naranja: su contraste es 2.71:1.
 - Tipografía Archivo, alojada en `src/assets/fonts/`. `h1`, `h2` y `h3` van en condensada, 900 y mayúsculas; el resto, en anchura normal.
 - Tamaños de titulares: `text-display` para el `h1`, `text-title` para los `h2` y `text-heading` para los `h3`. `text-outline` deja solo el contorno.
-- Botones con `components/ui/Button.tsx`: `primary` para la acción principal y `secondary` para el resto. Con `href` renderiza un enlace.
+- Botones con `components/ui/Button.tsx`: `primary` para la acción principal (abre WhatsApp) y `secondary` para el resto. Con `href` renderiza un enlace.
 - Cada sección usa `components/ui/Section.tsx`, que aporta el `h2`, el ancla y el fondo.
+- `inverse` es el botón para fondos `accent`.
 - El logotipo oficial está pendiente. No lo inventes.
+- Las fotos de `data/photos.ts` y de la hero son de archivo, no del gimnasio. Sustitúyelas antes de publicar y no uses rostros de archivo como si fueran coaches.
+- Fotografías en blanco y negro; el color lo pone `accent`.
 
 ## Calidad
 
