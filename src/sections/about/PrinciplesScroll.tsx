@@ -102,7 +102,7 @@ export function PrinciplesScroll({ heading, principles }: PrinciplesScrollProps)
   const progress = useTransform(() => scrollYProgress.get())
 
   return (
-    <div ref={trackRef} className="relative h-[360svh]">
+    <div ref={trackRef} className="relative h-[280svh]">
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden pt-20 pb-24 md:pb-6 lg:pt-28 lg:pb-10">
         <div aria-hidden="true" className="absolute inset-0">
           {principles.map((principle, index) => (

@@ -22,29 +22,31 @@ export function Memberships() {
           <li
             key={name}
             onPointerMove={followLight}
-            className="group relative overflow-hidden rounded-md border border-muted/20 bg-surface p-6 lg:p-8"
+            className="group relative overflow-hidden rounded-md border border-muted/20 bg-surface p-5 lg:p-7"
           >
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-[radial-gradient(26rem_circle_at_var(--x,50%)_var(--y,0%),var(--color-accent),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-25"
             />
-            <div className="relative flex h-full flex-col gap-4 lg:min-h-72">
+            <div className="relative flex h-full flex-col gap-3">
               <h3 className="text-heading xl:text-[clamp(2.5rem,3.2vw,5rem)]">{name}</h3>
               <p className="max-w-[34ch] text-lg leading-relaxed">{description}</p>
-              <p className="mt-auto pt-4 text-3xl font-bold tabular-nums">
-                {price ?? <Pending>Precio por confirmar</Pending>}
-              </p>
-              <Button
-                href={whatsappLink(`Hola, quiero información sobre la membresía «${name}» de Olympus CrossFit.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="secondary"
-                aria-label={`Preguntar por WhatsApp por la membresía ${name}`}
-                className="mt-2"
-              >
-                <WhatsAppIcon className="size-5" />
-                Preguntar
-              </Button>
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-3 lg:flex-col lg:items-stretch">
+                <p className="text-3xl font-bold tabular-nums">
+                  {price ?? <Pending>Precio por confirmar</Pending>}
+                </p>
+                <Button
+                  href={whatsappLink(`Hola, quiero información sobre la membresía «${name}» de Olympus CrossFit.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="secondary"
+                  className="max-lg:min-h-11 max-lg:px-3 max-lg:text-sm"
+                  aria-label={`Preguntar por WhatsApp por la membresía ${name}`}
+                >
+                  <WhatsAppIcon className="size-5" />
+                  Preguntar
+                </Button>
+              </div>
             </div>
           </li>
         ))}

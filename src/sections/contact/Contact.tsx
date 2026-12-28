@@ -14,10 +14,10 @@ export function Contact() {
       <img
         {...contact.photo}
         loading="lazy"
-        className="h-64 w-full object-cover mix-blend-multiply sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-1/2 lg:mask-l-from-50% xl:w-3/5"
+        className="h-48 w-full object-cover mix-blend-multiply sm:h-72 lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-1/2 lg:mask-l-from-50% xl:w-3/5"
       />
       <Section id="contacto" title={contact.title} intro={contact.intro} tone="transparent">
-        <div className="flex flex-col items-start gap-12 lg:w-1/2">
+        <div className="flex flex-col items-start gap-9 lg:w-1/2">
           <Button
             href={site.whatsapp.href}
             target="_blank"
