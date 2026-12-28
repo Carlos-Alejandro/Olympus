@@ -1,3 +1,4 @@
+import { Footer } from '../components/layout/Footer.tsx'
 import { Header } from '../components/layout/Header.tsx'
 import { About } from '../sections/about/About.tsx'
 import { Coaches } from '../sections/coaches/Coaches.tsx'
@@ -23,6 +24,7 @@ export function App() {
         <Memberships />
         <Contact />
       </main>
+      <Footer />
     </>
   )
 }
