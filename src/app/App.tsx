@@ -1,6 +1,7 @@
 import { Header } from '../components/layout/Header.tsx'
 import { About } from '../sections/about/About.tsx'
 import { Hero } from '../sections/hero/Hero.tsx'
+import { Programs } from '../sections/programs/Programs.tsx'
 
 /** Composición principal de la landing. Las secciones se montan dentro de <main>. */
 export function App() {
@@ -10,6 +11,7 @@ export function App() {
       <main>
         <Hero />
         <About />
+        <Programs />
       </main>
     </>
   )
