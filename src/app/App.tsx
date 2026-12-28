@@ -4,6 +4,7 @@ import { Coaches } from '../sections/coaches/Coaches.tsx'
 import { Facilities } from '../sections/facilities/Facilities.tsx'
 import { Hero } from '../sections/hero/Hero.tsx'
 import { Programs } from '../sections/programs/Programs.tsx'
+import { Schedule } from '../sections/schedule/Schedule.tsx'
 
 /** Composición principal de la landing. Las secciones se montan dentro de <main>. */
 export function App() {
@@ -16,6 +17,7 @@ export function App() {
         <Programs />
         <Facilities />
         <Coaches />
+        <Schedule />
       </main>
     </>
   )
