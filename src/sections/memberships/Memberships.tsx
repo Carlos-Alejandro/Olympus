@@ -1,3 +1,4 @@
+import * as m from 'motion/react-m'
 import type { PointerEvent } from 'react'
 import { Button } from '../../components/ui/Button.tsx'
 import { Pending } from '../../components/ui/Pending.tsx'
@@ -18,10 +19,14 @@ export function Memberships() {
   return (
     <Section id="membresias" title={memberships.title} pending={memberships.pending}>
       <ul className="grid gap-4 lg:grid-cols-3 lg:gap-6">
-        {memberships.plans.map(({ name, description, price }) => (
-          <li
+        {memberships.plans.map(({ name, description, price }, index) => (
+          <m.li
             key={name}
             onPointerMove={followLight}
+            initial={{ opacity: 0, y: 64 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.9, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
             className="group relative overflow-hidden rounded-md border border-muted/20 bg-surface p-5 lg:p-7"
           >
             <div
@@ -48,7 +53,7 @@ export function Memberships() {
                 </Button>
               </div>
             </div>
-          </li>
+          </m.li>
         ))}
       </ul>
     </Section>

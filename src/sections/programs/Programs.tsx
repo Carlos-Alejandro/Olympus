@@ -1,3 +1,4 @@
+import * as m from 'motion/react-m'
 import { useState } from 'react'
 import { Section } from '../../components/ui/Section.tsx'
 import { programs } from '../../data/programs.ts'
@@ -17,9 +18,13 @@ export function Programs() {
             const isActive = index === active
 
             return (
-              <li
+              <m.li
                 key={name}
                 onPointerEnter={() => setActive(index)}
+                initial={{ opacity: 0, x: -48 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.9, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-4 border-t border-muted/30 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-6 lg:grid-cols-1 lg:gap-2 lg:py-[clamp(0.5rem,1.6svh,1.5rem)]"
               >
                 {photo && (
@@ -40,7 +45,7 @@ export function Programs() {
                   </h3>
                   <p className="max-w-[46ch] text-base leading-normal text-muted xl:max-w-[32ch]">{description}</p>
                 </div>
-              </li>
+              </m.li>
             )
           })}
         </ul>
