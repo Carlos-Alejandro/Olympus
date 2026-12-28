@@ -39,6 +39,7 @@
   --text-heading--line-height: 1;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
 
   /* Hero: se encienden las luces, sube el titular y aparece el resto */
   --animate-lights-on: lights-on 1800ms ease-out backwards;

@@ -1,13 +1,11 @@
-import { useMotionValueEvent, useScroll, useTransform } from 'motion/react'
+import { useTransform } from 'motion/react'
 import type { MotionValue } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useRef, useState } from 'react'
 import { Section } from '../../components/ui/Section.tsx'
 import { programs } from '../../data/programs.ts'
 import type { Program } from '../../data/programs.ts'
-
-const total = programs.items.length
-const stepAt = (progress: number) => Math.min(total - 1, Math.floor(progress * total))
+import { useScrollStep } from '../../hooks/useScrollStep.ts'
 
 /**
  * La sección se queda fija mientras el scroll recorre los programas; el cursor también los activa.
@@ -15,19 +13,16 @@ const stepAt = (progress: number) => Math.min(total - 1, Math.floor(progress * t
  */
 export function Programs() {
   const sectionRef = useRef<HTMLElement>(null)
-  const [active, setActive] = useState(0)
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end end'] })
-
-  useMotionValueEvent(scrollYProgress, 'change', (current) => {
-    const step = stepAt(current)
-    if (step !== stepAt(scrollYProgress.getPrevious() ?? 0)) setActive(step)
-  })
+  const { step, progress } = useScrollStep(sectionRef, programs.items.length)
+  // El programa señalado manda hasta que el scroll cambia de paso
+  const [hovered, setHovered] = useState<{ index: number; step: number } | null>(null)
+  const active = hovered?.step === step ? hovered.index : step
 
   return (
     <Section ref={sectionRef} id="programas" title={programs.title} pending={programs.pending} pinned>
       <div className="grid gap-10 pin:max-lg:gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
         <ul
-          onPointerLeave={() => setActive(stepAt(scrollYProgress.get()))}
+          onPointerLeave={() => setHovered(null)}
           className="relative border-b border-muted/30 pin:max-xl:border-b-0 pin:max-xl:pb-27"
         >
           {programs.items.map((program, index) => (
@@ -36,8 +31,8 @@ export function Programs() {
               program={program}
               index={index}
               isActive={index === active}
-              progress={scrollYProgress}
-              onActivate={() => setActive(index)}
+              progress={progress}
+              onActivate={() => setHovered({ index, step })}
             />
           ))}
         </ul>
@@ -74,7 +69,7 @@ interface RowProps {
 
 function Row({ program: { name, description, photo }, index, isActive, progress, onActivate }: RowProps) {
   // Parte del recorrido que corresponde a este programa
-  const scaleX = useTransform(() => Math.min(1, Math.max(0, progress.get() * total - index)))
+  const scaleX = useTransform(() => Math.min(1, Math.max(0, progress.get() - index)))
 
   return (
     <li
