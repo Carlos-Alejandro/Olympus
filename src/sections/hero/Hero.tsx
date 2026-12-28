@@ -6,6 +6,7 @@ import heroDesktop from '../../assets/images/hero-desktop.webp'
 import heroMobile from '../../assets/images/hero-mobile.webp'
 import { Button } from '../../components/ui/Button.tsx'
 import { Container } from '../../components/ui/Container.tsx'
+import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon.tsx'
 import { hero } from '../../data/hero.ts'
 import { site } from '../../data/site.ts'
 import { Dust } from './Dust.tsx'
@@ -36,12 +37,12 @@ export function Hero() {
       id="inicio"
       aria-labelledby="inicio-title"
       onPointerMove={followPointer}
-      className="relative flex min-h-svh items-end overflow-hidden pt-24 pb-10 lg:items-center lg:pb-16"
+      className="relative flex min-h-svh items-end overflow-hidden pt-24 pb-24 lg:items-center lg:pb-16"
     >
       <div aria-hidden="true" className="absolute inset-0">
         <div className="absolute inset-x-0 top-0 h-[65%] overflow-hidden mask-b-from-30% mask-b-to-95% lg:h-full lg:mask-b-from-70% lg:mask-b-to-100%">
           <m.div
-            className="size-full lg:ml-[14%]"
+            className="size-full lg:ml-auto lg:w-4/5"
             style={reducedMotion ? undefined : { scale: imageScale, x: pointerX, y: pointerY }}
           >
             <picture>
@@ -49,13 +50,16 @@ export function Hero() {
               <img
                 src={heroMobile}
                 alt=""
-                width={960}
-                height={1200}
+                width={1080}
+                height={1350}
                 fetchPriority="high"
                 className="size-full animate-lights-on object-cover"
               />
             </picture>
-            <div className="absolute inset-0 hidden bg-linear-to-r from-background to-transparent to-45% lg:block" />
+            {/* Luz naranja lateral sobre la fotografía en blanco y negro */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_35%,var(--color-accent),transparent_65%)] opacity-80 mix-blend-color" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_30%,var(--color-accent),transparent_55%)] opacity-35 mix-blend-screen" />
+            <div className="absolute inset-0 hidden bg-linear-to-r from-background to-transparent to-55% lg:block landscape:block" />
           </m.div>
         </div>
         <Dust />
@@ -87,7 +91,10 @@ export function Hero() {
             className="flex animate-fade-up flex-col gap-3 sm:flex-row sm:gap-4"
             style={{ animationDelay: '1050ms' }}
           >
-            <Button href={site.primaryAction.href}>{site.primaryAction.label}</Button>
+            <Button href={site.primaryAction.href} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon className="size-5" />
+              {site.primaryAction.label}
+            </Button>
             <Button href={hero.secondaryAction.href} variant="secondary">
               {hero.secondaryAction.label}
             </Button>
