@@ -14,7 +14,7 @@ export const site = {
     { label: 'Nosotros', href: '#nosotros' },
     { label: 'Programas', href: '#programas' },
     { label: 'Instalaciones', href: '#instalaciones' },
-    { label: 'Coaches', href: '#coaches' },
+    { label: 'Coach', href: '#coach' },
     { label: 'Horarios', href: '#horarios' },
     { label: 'Membresías', href: '#membresias' },
   ],

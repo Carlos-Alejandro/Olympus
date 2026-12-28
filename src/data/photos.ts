@@ -1,9 +1,7 @@
 import aboutMovement from '../assets/images/about-movement.webp'
 import aboutScaled from '../assets/images/about-scaled.webp'
 import aboutVaried from '../assets/images/about-varied.webp'
-import coach1 from '../assets/images/coach-1.webp'
-import coach2 from '../assets/images/coach-2.webp'
-import coach3 from '../assets/images/coach-3.webp'
+import coach from '../assets/images/coach.webp'
 import contact from '../assets/images/contact.webp'
 import facilityBarbell from '../assets/images/facility-barbell.webp'
 import facilityFloor from '../assets/images/facility-floor.webp'
@@ -27,9 +25,7 @@ export const photos = {
   facilityFloor: { src: facilityFloor, alt: 'Pesas rusas sobre el suelo de un gimnasio', width: 1600, height: 1067 },
   facilityBarbell: { src: facilityBarbell, alt: 'Disco montado en una barra apoyada en el suelo', width: 900, height: 1200 },
   facilityRings: { src: facilityRings, alt: 'Anillas y cuerdas colgadas del techo de una nave', width: 900, height: 1200 },
-  coach1: { src: coach1, alt: 'Persona de espaldas con una barra sobre los hombros', width: 900, height: 1125 },
-  coach2: { src: coach2, alt: 'Persona con una mancuerna en cada mano, sin mostrar el rostro', width: 900, height: 1125 },
-  coach3: { src: coach3, alt: 'Persona de espaldas levantando una barra', width: 900, height: 1125 },
+  coach: { src: coach, alt: 'Persona con una mancuerna en cada mano, sin mostrar el rostro', width: 1400, height: 1600 },
   schedule: { src: schedule, alt: 'Atleta con una barra sobre los hombros', width: 1100, height: 1400 },
   contact: { src: contact, alt: '', width: 1600, height: 1067 },
 } satisfies Record<string, Photo>
