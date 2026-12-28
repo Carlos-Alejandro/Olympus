@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { site } from '../../data/site.ts'
 import { Button } from '../ui/Button.tsx'
 import { Container } from '../ui/Container.tsx'
+import { WhatsAppIcon } from '../ui/WhatsAppIcon.tsx'
 import { Wordmark } from './Wordmark.tsx'
 
 const MENU_ID = 'menu-principal'
@@ -66,7 +67,7 @@ export function Header() {
           <nav
             id={MENU_ID}
             aria-label="Principal"
-            className={`${isOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100svh-4rem)] flex-col gap-6 overflow-y-auto border-b border-muted/20 bg-surface px-4 py-6 sm:px-6 lg:px-8 xl:static xl:flex xl:flex-row xl:items-center xl:gap-8 xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0`}
+            className={`${isOpen ? 'flex' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100svh-4rem)] flex-col gap-6 overflow-y-auto border-b border-muted/20 bg-surface px-[clamp(1rem,5vw,8rem)] py-6 xl:static xl:flex xl:flex-row xl:items-center xl:gap-8 xl:overflow-visible xl:border-0 xl:bg-transparent xl:p-0`}
           >
             <ul className="flex flex-col xl:flex-row xl:gap-7">
               {navigation.map(({ label, href }) => (
@@ -81,7 +82,14 @@ export function Header() {
                 </li>
               ))}
             </ul>
-            <Button href={primaryAction.href} onClick={close} className="xl:min-h-11 xl:px-5 xl:text-sm">
+            <Button
+              href={primaryAction.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={close}
+              className="xl:min-h-11 xl:px-5 xl:text-sm"
+            >
+              <WhatsAppIcon className="size-5" />
               {primaryAction.label}
             </Button>
           </nav>

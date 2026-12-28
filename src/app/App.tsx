@@ -1,6 +1,7 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
 import { Footer } from '../components/layout/Footer.tsx'
 import { Header } from '../components/layout/Header.tsx'
+import { WhatsAppButton } from '../components/layout/WhatsAppButton.tsx'
 import { About } from '../sections/about/About.tsx'
 import { Coaches } from '../sections/coaches/Coaches.tsx'
 import { Contact } from '../sections/contact/Contact.tsx'
@@ -27,6 +28,7 @@ export function App() {
           <Contact />
         </main>
         <Footer />
+        <WhatsAppButton />
       </MotionConfig>
     </LazyMotion>
   )

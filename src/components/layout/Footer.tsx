@@ -4,7 +4,7 @@ import { Wordmark } from './Wordmark.tsx'
 
 export function Footer() {
   return (
-    <footer className="bg-surface py-12">
+    <footer className="bg-surface pt-12 pb-24">
       <Container>
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <Wordmark />
