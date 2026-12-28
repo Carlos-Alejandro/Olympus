@@ -2,7 +2,7 @@
 
 Landing page oficial de Olympus CrossFit. Presenta el gimnasio, fortalece su presencia digital y atrae nuevos clientes.
 
-**Estado:** base técnica e identidad visual listas. Las secciones están pendientes.
+**Estado:** landing completa en estructura y diseño. Faltan datos reales del gimnasio, fotografías y logotipo.
 
 ## Requisitos
 
@@ -35,16 +35,31 @@ Arquitectura orientada a secciones: cada sección de la landing es independiente
 
 ```
 src/
-├── app/App.tsx                  Composición principal
-├── assets/fonts/                Archivo (variable) y su licencia OFL
-├── components/ui/Button.tsx     Botón o enlace, variantes primary y secondary
-├── components/ui/Container.tsx  Ancho máximo y márgenes laterales
-├── data/site.ts                 Contenido centralizado
-├── styles/globals.css           Tailwind, estilos base y tokens
-└── main.tsx                     Punto de entrada
+├── app/App.tsx         Composición principal
+├── assets/fonts/       Archivo (variable) y su licencia OFL
+├── components/layout/  Encabezado, menú y pie de página
+├── components/ui/      Button, Container, Section, PhotoFrame y Pending
+├── data/               Contenido, un archivo por sección
+├── sections/           hero, about, programs, facilities, coaches, schedule, memberships, contact
+├── styles/globals.css  Tailwind, estilos base y tokens
+├── types/content.ts    Tipos compartidos del contenido
+└── main.tsx            Punto de entrada
 ```
 
-Las demás carpetas (`sections/`, `components/layout/`, `hooks/`, `lib/`, `types/`) se crean con su primer archivo real. Sus responsabilidades y las reglas de desarrollo están en [AGENTS.md](AGENTS.md).
+Las demás carpetas (`hooks/`, `lib/`) se crean con su primer archivo real. Sus responsabilidades y las reglas de desarrollo están en [AGENTS.md](AGENTS.md).
+
+## Contenido pendiente
+
+Los datos sin confirmar están en `null` o vacíos en `src/data/` y la página los muestra con una etiqueta de borde discontinuo. Al completarlos, la etiqueta desaparece. Los campos `pending` marcan listas provisionales: elimínalos cuando el contenido sea definitivo. No debe quedar ninguna etiqueta al publicar.
+
+| Archivo | Falta |
+| --- | --- |
+| `programs.ts` | Confirmar programas |
+| `facilities.ts` | Confirmar zonas y añadir fotografías |
+| `coaches.ts` | Nombres, especialidades y fotografías |
+| `schedule.ts` | Horas de clase |
+| `memberships.ts` | Confirmar planes y precios |
+| `contact.ts` | Dirección, teléfono, correo y redes |
 
 ## Decisiones técnicas
 
@@ -52,6 +67,6 @@ Las demás carpetas (`sections/`, `components/layout/`, `hooks/`, `lib/`, `types
 - **`AGENTS.md` como única fuente de reglas.** `CLAUDE.md` lo importa, así no pueden divergir.
 - **`strict` explícito en TypeScript.** No depende del valor por defecto del compilador.
 - **Movimiento reducido en los estilos globales.** Las animaciones de Motion necesitan además `MotionConfig`.
-- **Fuente alojada en el proyecto.** Archivo es un solo archivo variable de 90 kB, sin peticiones a terceros ni dependencias. Se precarga en `index.html`.
+- **Fuente alojada en el proyecto.** Archivo es un solo archivo variable de 100 kB, sin peticiones a terceros ni dependencias. Se precarga en `index.html`.
 - **Paleta cerrada.** Los colores por defecto de Tailwind están anulados para que solo se use la paleta aprobada.
 - **Favicon vacío.** Se mantiene hasta contar con el logotipo oficial.
