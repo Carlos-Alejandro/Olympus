@@ -11,7 +11,7 @@ export const about: { title: string; principles: Principle[] } = {
   title: 'Qué es el cross training',
   principles: [
     {
-      title: 'Muévete mejor',
+      title: 'Movimientos útiles',
       description: 'Levantar, empujar, tirar, correr y saltar: lo mismo que haces fuera del gimnasio, con mejor técnica.',
       photo: photos.aboutMovement,
     },
