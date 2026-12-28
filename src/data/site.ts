@@ -10,6 +10,7 @@ const whatsapp = {
 
 export const site = {
   name: 'Olympus CrossFit',
+  slogan: 'Forjando gladiadores',
   navigation: [
     { label: 'Nosotros', href: '#nosotros' },
     { label: 'Programas', href: '#programas' },

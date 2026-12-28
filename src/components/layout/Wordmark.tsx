@@ -1,13 +1,12 @@
 import { site } from '../../data/site.ts'
+import { Logo } from '../ui/Logo.tsx'
 
-/** Nombre en texto hasta contar con el logotipo oficial. */
+/** Logotipo en horizontal, con enlace al inicio. */
 export function Wordmark() {
   return (
-    <a
-      href="#inicio"
-      className="flex min-h-11 items-center text-2xl font-black tracking-wide uppercase [font-stretch:62%]"
-    >
-      {site.name}
+    <a href="#inicio" aria-label={site.name} className="group flex min-h-11 w-fit items-center gap-3">
+      <Logo part="emblem" className="h-10 transition-colors duration-500 group-hover:text-accent lg:h-12" />
+      <Logo part="wordmark" className="h-4 lg:h-5" />
     </a>
   )
 }
