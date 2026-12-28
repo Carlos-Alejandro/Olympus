@@ -84,6 +84,18 @@
     scroll-behavior: smooth;
   }
 
+  /* Estados de carga: los gestionan index.html y main.tsx */
+  html.loading #root {
+    display: none;
+  }
+
+  /* Sin main.tsx no hay animaciones: se anula su estado inicial */
+  html.static #root [style] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);

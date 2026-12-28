@@ -1,4 +1,5 @@
 import { StrictMode } from 'react'
+import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import { App } from './app/App.tsx'
 import './styles/globals.css'
@@ -13,8 +14,14 @@ async function waitForFont() {
 
 await waitForFont()
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// Sustituye el HTML del build en vez de hidratarlo: depende del día, de la pantalla y del movimiento reducido,
+// y `flushSync` evita que se vea entre medias
+document.documentElement.className = ''
+const root = createRoot(document.getElementById('root')!)
+flushSync(() => {
+  root.render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+})

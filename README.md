@@ -22,7 +22,7 @@ npm run dev
 | `npm run dev` | Servidor de desarrollo con Vite DevTools |
 | `npm run lint` | Análisis estático con ESLint |
 | `npm run typecheck` | Comprobación de tipos |
-| `npm run build` | Comprobación de tipos y build de producción en `dist/` |
+| `npm run build` | Comprobación de tipos, build de producción y HTML con contenido en `dist/` |
 | `npm run preview` | Vista previa local del build |
 
 ## Tecnologías
@@ -46,6 +46,7 @@ src/
 ├── sections/           hero, about, programs, facilities, community, coaches, schedule, memberships, contact
 ├── styles/globals.css  Tailwind, estilos base y tokens
 ├── types/content.ts    Tipos compartidos del contenido
+├── entry-server.tsx    HTML para el build
 └── main.tsx            Punto de entrada
 ```
 
@@ -75,6 +76,7 @@ Los datos sin confirmar están en `null` o vacíos en `src/data/` y la página l
 - **Fuente alojada en el proyecto.** Archivo es un solo archivo variable de 100 kB, sin peticiones a terceros ni dependencias. Se precarga en `index.html`.
 - **Paleta cerrada.** Los colores por defecto de Tailwind están anulados para que solo se use la paleta aprobada.
 - **Fotos ligeras en celular.** `*-small.webp` son las mismas fotos a menor ancho; el navegador elige con `srcSet`. `about-*-portrait.webp` recorta los lados que no se ven en pantallas verticales, sin bajar la resolución. Al cambiar una foto, regenera también su versión ligera.
+- **HTML con contenido.** `npm run build` escribe la landing en `dist/index.html` con `src/entry-server.tsx` y `scripts/prerender.mjs`, sin dependencias nuevas. Así la leen los buscadores que no ejecutan JavaScript. En el navegador, `main.tsx` la sustituye al montar la página.
 
 ## Fotografías de referencia
 

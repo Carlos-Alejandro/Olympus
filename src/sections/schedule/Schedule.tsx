@@ -1,4 +1,5 @@
 import * as m from 'motion/react-m'
+import { useSyncExternalStore } from 'react'
 import { Button } from '../../components/ui/Button.tsx'
 import { Section } from '../../components/ui/Section.tsx'
 import { WhatsAppIcon } from '../../components/ui/WhatsAppIcon.tsx'
@@ -12,16 +13,19 @@ function todayInCancun() {
   return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Cancun' })).getDay()
 }
 
+const subscribe = () => () => {}
+
 /** Horario de apertura, con el día de hoy resaltado. */
 export function Schedule() {
   const { title, intro, whatsappMessage, openingHours } = schedule
-  const today = todayInCancun()
+  // En el HTML del build no hay «hoy»: sería el día en que se compiló
+  const today = useSyncExternalStore(subscribe, todayInCancun, () => null)
 
   return (
     <Section id="horarios" title={title} intro={intro} tone="surface">
       <dl>
         {openingHours.map(({ label, weekdays, hours, note }, index) => {
-          const isToday = weekdays.includes(today)
+          const isToday = today !== null && weekdays.includes(today)
           const transition = { duration: 1, delay: index * 0.12, ease }
 
           return (
