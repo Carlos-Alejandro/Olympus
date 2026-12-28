@@ -1,0 +1,28 @@
+import type { ComponentPropsWithRef } from 'react'
+
+interface ButtonOwnProps {
+  variant?: 'primary' | 'secondary'
+}
+
+type ButtonAsLink = ButtonOwnProps & ComponentPropsWithRef<'a'> & { href: string }
+type ButtonAsButton = ButtonOwnProps & ComponentPropsWithRef<'button'> & { href?: never }
+
+const base =
+  'inline-flex min-h-13 cursor-pointer items-center justify-center rounded-md border-2 px-6 py-2 text-center text-[1.0625rem] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50'
+
+const variants = {
+  primary:
+    'border-accent bg-accent text-background enabled:hover:border-foreground enabled:hover:bg-foreground [a]:hover:border-foreground [a]:hover:bg-foreground',
+  secondary: 'border-muted text-foreground enabled:hover:border-foreground [a]:hover:border-foreground',
+}
+
+/** Botón de la identidad. Con `href` renderiza un enlace; sin él, un `<button>`. */
+export function Button({ variant = 'primary', className = '', ...props }: ButtonAsLink | ButtonAsButton) {
+  const classes = `${base} ${variants[variant]} ${className}`
+
+  if (props.href !== undefined) {
+    return <a {...props} className={classes} />
+  }
+
+  return <button type="button" {...props} className={classes} />
+}

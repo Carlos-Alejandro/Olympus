@@ -7,7 +7,7 @@ Landing page oficial del gimnasio Olympus CrossFit. Este repositorio es exclusiv
 ## Requiere autorización del propietario
 
 - Commits, push, publicación o despliegue.
-- Diseño visual, paleta de colores, tipografía o identidad visual.
+- Cambios en la identidad visual aprobada (ver «Identidad visual») y diseño de secciones.
 - Dependencias nuevas o actualización de versiones.
 - Cambios de arquitectura o de alcance funcional.
 
@@ -51,6 +51,25 @@ React, TypeScript, Vite, Tailwind CSS v4, Lucide React, Motion y ESLint. Las ver
 - Importaciones relativas con extensión (`./app/App.tsx`).
 - TypeScript estricto, sin `any`. Usa `import type` para tipos.
 - Tailwind v4 se configura en `src/styles/globals.css` con `@theme`. No hay `tailwind.config.js`.
+
+## Identidad visual
+
+Aprobada por el propietario. Los tokens viven en `src/styles/globals.css`.
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `background` | `#080808` | Fondo general y texto sobre naranja |
+| `surface` | `#171717` | Tarjetas, menú y pie de página |
+| `accent` | `#FF6500` | Acción principal y un acento fuerte por pantalla |
+| `foreground` | `#F5F5F5` | Titulares y texto principal |
+| `muted` | `#A3A3A3` | Texto secundario y bordes de botones |
+
+- Los colores por defecto de Tailwind están anulados: `bg-red-500` y similares no existen.
+- Sobre `accent`, el texto va en `background`. Nunca blanco sobre naranja: su contraste es 2.71:1.
+- Tipografía Archivo, alojada en `src/assets/fonts/`. `h1` y `h2` usan la anchura expandida en 800; el resto, la normal.
+- Tamaños de titulares: `text-display` para el `h1` y `text-title` para los `h2`.
+- Botones con `components/ui/Button.tsx`: `primary` para la acción principal y `secondary` para el resto. Con `href` renderiza un enlace.
+- El logotipo oficial está pendiente. No lo inventes.
 
 ## Calidad
 

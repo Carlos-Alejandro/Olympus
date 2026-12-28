@@ -6,7 +6,7 @@ export function App() {
   return (
     <main>
       <Container>
-        <h1>{site.name}</h1>
+        <h1 className="text-display">{site.name}</h1>
       </Container>
     </main>
   )
