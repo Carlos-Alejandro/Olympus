@@ -31,7 +31,7 @@ React, TypeScript, Vite, Tailwind CSS v4, Lucide React, Motion y ESLint. Las ver
 | `assets/` | Imágenes, logotipos y fuentes |
 | `components/ui/` | Componentes visuales reutilizables |
 | `components/layout/` | Encabezado, navegación y pie de página |
-| `sections/<nombre>/` | Secciones independientes: hero, about, programs, facilities, coaches, schedule, memberships, contact |
+| `sections/<nombre>/` | Secciones independientes: hero, about, programs, facilities, community, coaches, schedule, memberships, contact |
 | `data/` | Contenido centralizado del gimnasio |
 | `hooks/` | Lógica reutilizable de React |
 | `lib/` | Funciones auxiliares |
@@ -71,8 +71,8 @@ Aprobada por el propietario. Los tokens viven en `src/styles/globals.css`.
 - Botones con `components/ui/Button.tsx`: `primary` para la acción principal (abre WhatsApp) y `secondary` para el resto. Con `href` renderiza un enlace.
 - Cada sección usa `components/ui/Section.tsx`, que aporta el `h2`, el ancla y el fondo.
 - `inverse` es el botón para fondos `accent`.
-- El logotipo oficial está pendiente. No lo inventes.
-- Las fotos de `data/photos.ts` y de la hero son de archivo, no del gimnasio. Sustitúyelas antes de publicar y no uses rostros de archivo como si fueran coaches.
+- Logotipo oficial en `src/assets/logo/`, vectorizado a partir de la imagen del propietario. Se usa con `components/ui/Logo.tsx`; no lo redibujes ni lo deformes.
+- `data/photos.ts` separa las fotos propias de las de archivo. La hero también es de archivo. Sustituye las de archivo antes de publicar y no uses rostros de archivo como si fueran coaches.
 - Fotografías en blanco y negro; el color lo pone `accent`.
 
 ## Calidad

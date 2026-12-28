@@ -2,7 +2,7 @@
 
 Landing page oficial de Olympus CrossFit. Presenta el gimnasio, fortalece su presencia digital y atrae nuevos clientes.
 
-**Estado:** landing completa en estructura y diseño. Faltan datos reales del gimnasio, fotografías y logotipo.
+**Estado:** landing completa en estructura y diseño. Faltan precios, el nombre del coach y fotos propias de algunas secciones.
 
 ## Requisitos
 
@@ -37,11 +37,12 @@ Arquitectura orientada a secciones: cada sección de la landing es independiente
 src/
 ├── app/App.tsx         Composición principal
 ├── assets/fonts/       Archivo (variable) y su licencia OFL
-├── assets/images/      Fotos de referencia
-├── components/layout/  Encabezado, menú y pie de página
-├── components/ui/      Button, Container, Section, PhotoFrame y Pending
+├── assets/images/      Fotos del gimnasio y de referencia
+├── assets/logo/        Emblema, nombre y favicon en SVG
+├── components/layout/  Encabezado, menú, cinta del lema y pie de página
+├── components/ui/      Button, Container, Logo, Section, PhotoFrame y Pending
 ├── data/               Contenido, un archivo por sección
-├── sections/           hero, about, programs, facilities, coaches, schedule, memberships, contact
+├── sections/           hero, about, programs, facilities, community, coaches, schedule, memberships, contact
 ├── styles/globals.css  Tailwind, estilos base y tokens
 ├── types/content.ts    Tipos compartidos del contenido
 └── main.tsx            Punto de entrada
@@ -57,10 +58,8 @@ Los datos sin confirmar están en `null` o vacíos en `src/data/` y la página l
 | --- | --- |
 | `programs.ts` | Confirmar programas |
 | `facilities.ts` | Confirmar zonas y añadir fotografías |
-| `coaches.ts` | Nombres, especialidades y fotografías |
-| `schedule.ts` | Horas de clase |
+| `coaches.ts` | Nombre y especialidad |
 | `memberships.ts` | Confirmar planes y precios |
-| `contact.ts` | Dirección, teléfono, correo y redes |
 
 ## Decisiones técnicas
 
@@ -69,15 +68,15 @@ Los datos sin confirmar están en `null` o vacíos en `src/data/` y la página l
 - **`strict` explícito en TypeScript.** No depende del valor por defecto del compilador.
 - **Movimiento reducido en los estilos globales.** `MotionConfig` y `useReducedMotion` cubren las de Motion.
 - **Espera a la tipografía.** `main.tsx` monta la página cuando carga Archivo, con un máximo de 3 segundos. Con la fuente del sistema el titular ocupa más líneas y la portada salta.
-- **Horarios.** En `data/schedule.ts` solo se escribe la hora de inicio; la de fin se calcula con `classMinutes`. La tabla aparece al añadir días.
+- **Horarios.** `data/schedule.ts` guarda el horario de apertura publicado en Google, no la hora de cada clase.
+- **Logotipo.** Vectorizado a partir de la imagen original. `Logo` lo usa como máscara CSS para teñirlo con cualquier color de la paleta.
 - **Animaciones.** La entrada de la hero es CSS. Las ligadas al scroll usan Motion con `LazyMotion` para cargar solo lo necesario.
 - **Fuente alojada en el proyecto.** Archivo es un solo archivo variable de 100 kB, sin peticiones a terceros ni dependencias. Se precarga en `index.html`.
 - **Paleta cerrada.** Los colores por defecto de Tailwind están anulados para que solo se use la paleta aprobada.
-- **Favicon vacío.** Se mantiene hasta contar con el logotipo oficial.
 
 ## Fotografías de referencia
 
-Son provisionales y no muestran el gimnasio. Proceden de Unsplash, con [licencia gratuita](https://unsplash.com/license) que permite uso comercial. Se recortaron y pasaron a blanco y negro.
+`coach.webp`, `mural.webp` y `community-*.webp` son del gimnasio: solo se recortaron, pasaron a blanco y negro y ajustaron en contraste y nitidez. Las de la tabla son provisionales y no lo muestran. Proceden de Unsplash, con [licencia gratuita](https://unsplash.com/license) que permite uso comercial. Se recortaron y pasaron a blanco y negro.
 
 | Archivo | Autoría |
 | --- | --- |
@@ -93,6 +92,5 @@ Son provisionales y no muestran el gimnasio. Proceden de Unsplash, con [licencia
 | `facility-floor.webp` | [Ambitious Studio* Rick Barrett](https://unsplash.com/photos/person-in-black-leather-shoes-standing-on-gray-asphalt-road-g_bglWB48JA) |
 | `facility-barbell.webp` | [Rodrigo Rodrigues WOLF Λ R T](https://unsplash.com/photos/a-close-up-of-a-barbell-weight-on-a-gym-floor-feR_xwPVfmI) |
 | `facility-rings.webp` | [Ricardo Henri](https://unsplash.com/photos/a-building-with-a-bunch-of-ropes-hanging-from-its-ceiling-T8oxamjfNKQ) |
-| `coach.webp` | [Domagoj Ćosić](https://unsplash.com/photos/man-in-blue-shirt-carrying-black-dumbbells-cLWyv4YTbJw) |
 | `schedule.webp` | [Venti Views](https://unsplash.com/photos/woman-in-black-long-sleeve-shirt-holding-red-stick-j-Ou5YvdXFQ) |
 | `contact.webp` | [Herbert Goetsch](https://unsplash.com/photos/time-lapse-photography-of-persons-hand-with-powder-jybQOCm2jXo) |
