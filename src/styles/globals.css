@@ -72,6 +72,11 @@
 @layer base {
   html {
     color-scheme: dark;
+    background-color: var(--color-background);
+  }
+
+  /* Solo tras el primer clic: lo activa hooks/useInitialScroll.ts */
+  html[data-smooth-scroll] {
     scroll-behavior: smooth;
   }
 
@@ -101,7 +106,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
+    html[data-smooth-scroll] {
       scroll-behavior: auto;
     }
 
