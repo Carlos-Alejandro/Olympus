@@ -68,6 +68,8 @@ Los datos sin confirmar están en `null` o vacíos en `src/data/` y la página l
 - **`AGENTS.md` como única fuente de reglas.** `CLAUDE.md` lo importa, así no pueden divergir.
 - **`strict` explícito en TypeScript.** No depende del valor por defecto del compilador.
 - **Movimiento reducido en los estilos globales.** `MotionConfig` y `useReducedMotion` cubren las de Motion.
+- **Espera a la tipografía.** `main.tsx` monta la página cuando carga Archivo, con un máximo de 3 segundos. Con la fuente del sistema el titular ocupa más líneas y la portada salta.
+- **Horarios.** En `data/schedule.ts` solo se escribe la hora de inicio; la de fin se calcula con `classMinutes`. La tabla aparece al añadir días.
 - **Animaciones.** La entrada de la hero es CSS. Las ligadas al scroll usan Motion con `LazyMotion` para cargar solo lo necesario.
 - **Fuente alojada en el proyecto.** Archivo es un solo archivo variable de 100 kB, sin peticiones a terceros ni dependencias. Se precarga en `index.html`.
 - **Paleta cerrada.** Los colores por defecto de Tailwind están anulados para que solo se use la paleta aprobada.
@@ -91,8 +93,6 @@ Son provisionales y no muestran el gimnasio. Proceden de Unsplash, con [licencia
 | `facility-floor.webp` | [Ambitious Studio* Rick Barrett](https://unsplash.com/photos/person-in-black-leather-shoes-standing-on-gray-asphalt-road-g_bglWB48JA) |
 | `facility-barbell.webp` | [Rodrigo Rodrigues WOLF Λ R T](https://unsplash.com/photos/a-close-up-of-a-barbell-weight-on-a-gym-floor-feR_xwPVfmI) |
 | `facility-rings.webp` | [Ricardo Henri](https://unsplash.com/photos/a-building-with-a-bunch-of-ropes-hanging-from-its-ceiling-T8oxamjfNKQ) |
-| `coach-1.webp` | [Alora Griffiths](https://unsplash.com/photos/woman-carrying-barbell-aVrZMPgN_Vg) |
-| `coach-2.webp` | [Domagoj Ćosić](https://unsplash.com/photos/man-in-blue-shirt-carrying-black-dumbbells-cLWyv4YTbJw) |
-| `coach-3.webp` | [John Arano](https://unsplash.com/photos/woman-doing-weight-lifting-h4i9G-de7Po) |
+| `coach.webp` | [Domagoj Ćosić](https://unsplash.com/photos/man-in-blue-shirt-carrying-black-dumbbells-cLWyv4YTbJw) |
 | `schedule.webp` | [Venti Views](https://unsplash.com/photos/woman-in-black-long-sleeve-shirt-holding-red-stick-j-Ou5YvdXFQ) |
 | `contact.webp` | [Herbert Goetsch](https://unsplash.com/photos/time-lapse-photography-of-persons-hand-with-powder-jybQOCm2jXo) |
