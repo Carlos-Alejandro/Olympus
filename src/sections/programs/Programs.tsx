@@ -1,33 +1,25 @@
 import * as m from 'motion/react-m'
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import { Section } from '../../components/ui/Section.tsx'
 import { programs } from '../../data/programs.ts'
 import type { Program } from '../../data/programs.ts'
 import { useScrollStep } from '../../hooks/useScrollStep.ts'
 
 /**
- * La sección se queda fija mientras el scroll recorre la lista. El cursor o el dedo también eligen,
- * y lo elegido se mantiene hasta que el scroll cambia de paso.
+ * La sección se queda fija mientras el scroll recorre la lista. Solo el scroll elige la fila activa:
+ * el cursor no interviene, por decisión del propietario.
  * Si la pantalla es muy baja o hay movimiento reducido, es una lista normal.
  */
 export function Programs() {
   const sectionRef = useRef<HTMLElement>(null)
-  const { step } = useScrollStep(sectionRef, programs.items.length)
-  const [hovered, setHovered] = useState<{ index: number; step: number } | null>(null)
-  const active = hovered?.step === step ? hovered.index : step
+  const { step: active } = useScrollStep(sectionRef, programs.items.length)
 
   return (
     <Section ref={sectionRef} id="entrenamiento" title={programs.title} pending={programs.pending} pinned>
       <div className="grid gap-10 pin:max-lg:gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
         <ul className="relative border-b border-muted/30 pin:max-xl:border-b-0 pin:max-xl:pb-27">
           {programs.items.map((program, index) => (
-            <Row
-              key={program.name}
-              program={program}
-              index={index}
-              isActive={index === active}
-              onActivate={() => setHovered({ index, step })}
-            />
+            <Row key={program.name} program={program} index={index} isActive={index === active} />
           ))}
         </ul>
         <div
@@ -54,16 +46,12 @@ interface RowProps {
   program: Program
   index: number
   isActive: boolean
-  onActivate: () => void
 }
 
-function Row({ program: { name, description, photo }, index, isActive, onActivate }: RowProps) {
+function Row({ program: { name, description, photo }, index, isActive }: RowProps) {
   return (
-    <li
-      onPointerEnter={onActivate}
-      className="grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1.5 border-t border-muted/30 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-6 lg:grid-cols-1 lg:py-[clamp(0.5rem,1.6svh,1.5rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,26ch)] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,32ch)] xl:gap-x-8 pin:max-lg:grid-cols-1 pin:max-lg:py-[1.1svh]"
-    >
-      {/* Marca la fila activa, la elija el scroll o el cursor */}
+    <li className="grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1.5 border-t border-muted/30 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-6 lg:grid-cols-1 lg:py-[clamp(0.5rem,1.6svh,1.5rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,26ch)] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,32ch)] xl:gap-x-8 pin:max-lg:grid-cols-1 pin:max-lg:py-[1.1svh]">
+      {/* Marca la fila activa */}
       <div
         aria-hidden="true"
         className={`col-span-full -mt-[calc(1.1svh+2px)] mb-[calc(1.1svh-0.375rem)] hidden h-0.5 origin-left bg-accent transition-[scale] duration-900 ease-out-expo pin:block lg:-mt-[calc(clamp(0.5rem,1.6svh,1.5rem)+2px)] lg:mb-[calc(clamp(0.5rem,1.6svh,1.5rem)-0.375rem)] ${isActive ? 'scale-x-100' : 'scale-x-0'}`}
