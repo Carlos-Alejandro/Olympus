@@ -22,12 +22,12 @@
   --font-sans: 'Archivo', system-ui, sans-serif;
 
   /* Titular principal: limitado también por el alto para que la hero quepa en pantalla */
-  --text-display: clamp(3.5rem, min(19vw, 17svh), 9.5rem);
+  --text-display: clamp(3.5rem, min(19vw, 17svh), 14rem);
   --text-display--line-height: 0.88;
   --text-display--letter-spacing: -0.02em;
 
   /* Título de sección */
-  --text-title: clamp(2.75rem, 1.75rem + 4vw, 5rem);
+  --text-title: clamp(2.75rem, 1.75rem + 4vw, 7rem);
   --text-title--line-height: 0.92;
   --text-title--letter-spacing: -0.015em;
 

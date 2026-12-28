@@ -4,7 +4,7 @@ interface ContainerProps {
   children: ReactNode
 }
 
-/** Limita el ancho del contenido y aplica el margen lateral común. */
+/** Aplica el margen lateral común, proporcional a la pantalla, y limita el ancho en monitores muy grandes. */
 export function Container({ children }: ContainerProps) {
-  return <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">{children}</div>
+  return <div className="mx-auto w-full max-w-[160rem] px-[clamp(1rem,5vw,8rem)]">{children}</div>
 }
