@@ -6,7 +6,8 @@ import { Pending } from './Pending.tsx'
 const tones = {
   background: 'bg-background',
   surface: 'bg-surface',
-  accent: 'bg-accent text-background',
+  /** Sin fondo propio, con texto oscuro: para colocar sobre un panel `accent`. */
+  transparent: 'relative text-background',
 }
 
 interface SectionProps {

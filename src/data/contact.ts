@@ -1,19 +1,20 @@
-import type { PendingValue } from '../types/content.ts'
+import type { PendingValue, Photo } from '../types/content.ts'
+import { photos } from './photos.ts'
 
 interface ContactChannel {
-  id: 'address' | 'phone' | 'email' | 'social'
+  id: 'address' | 'email' | 'social'
   label: string
   value: PendingValue
-  /** Enlace del canal: mapa, `tel:`, `mailto:` o perfil. */
+  /** Enlace del canal: mapa, `mailto:` o perfil. */
   href?: string
 }
 
-export const contact: { title: string; intro: string; channels: ContactChannel[] } = {
+export const contact: { title: string; intro: string; photo: Photo; channels: ContactChannel[] } = {
   title: 'Ven a entrenar',
-  intro: 'Escríbenos o visítanos y te contamos cómo empezar.',
+  intro: 'Escríbenos por WhatsApp y te contamos cómo empezar.',
+  photo: photos.contact,
   channels: [
     { id: 'address', label: 'Dirección', value: null },
-    { id: 'phone', label: 'Teléfono y WhatsApp', value: null },
     { id: 'email', label: 'Correo', value: null },
     { id: 'social', label: 'Redes sociales', value: null },
   ],
