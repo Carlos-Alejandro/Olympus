@@ -4,8 +4,8 @@
 @font-face {
   font-family: 'Archivo';
   src: url('../assets/fonts/archivo-latin.woff2') format('woff2');
-  font-weight: 400 800;
-  font-stretch: 100% 125%;
+  font-weight: 400 900;
+  font-stretch: 62% 125%;
   font-style: normal;
   font-display: swap;
 }
@@ -21,14 +21,28 @@
 
   --font-sans: 'Archivo', system-ui, sans-serif;
 
-  /* Titular principal */
-  --text-display: clamp(2.75rem, 1.4rem + 8vw, 7rem);
-  --text-display--line-height: 0.97;
-  --text-display--letter-spacing: -0.03em;
+  /* Titular principal: limitado también por el alto para que la hero quepa en pantalla */
+  --text-display: clamp(3.5rem, min(19vw, 17svh), 9.5rem);
+  --text-display--line-height: 0.88;
+  --text-display--letter-spacing: -0.02em;
 
   /* Título de sección */
-  --text-title: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
-  --text-title--line-height: 1.15;
+  --text-title: clamp(2.75rem, 1.75rem + 4vw, 5rem);
+  --text-title--line-height: 0.92;
+  --text-title--letter-spacing: -0.015em;
+
+  /* Título dentro de una sección */
+  --text-heading: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  --text-heading--line-height: 1;
+
+  /* El disco de la hero entra rodando desde la derecha */
+  --animate-roll-in: roll-in 1100ms cubic-bezier(0.16, 0.8, 0.24, 1) backwards;
+
+  @keyframes roll-in {
+    from {
+      transform: translateX(110%) rotate(200deg);
+    }
+  }
 }
 
 @layer base {
@@ -43,10 +57,18 @@
   }
 
   h1,
-  h2 {
-    font-stretch: 125%;
-    font-weight: 800;
+  h2,
+  h3 {
+    font-stretch: 62%;
+    font-weight: 900;
+    text-transform: uppercase;
+    word-spacing: 0.08em;
     text-wrap: balance;
+  }
+
+  /* Compensa la altura del encabezado fijo al navegar por anclas */
+  section[id] {
+    scroll-margin-top: 4rem;
   }
 
   :focus-visible {
@@ -62,9 +84,17 @@
     *,
     *::before,
     *::after {
+      animation-delay: 0s !important;
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
+}
+
+/* Texto solo con contorno. El relleno tapa los trazos internos de la fuente variable. */
+@utility text-outline {
+  color: var(--color-background);
+  -webkit-text-stroke: 3px var(--color-foreground);
+  paint-order: stroke fill;
 }

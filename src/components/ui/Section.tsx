@@ -1,0 +1,38 @@
+import type { ReactNode } from 'react'
+import { Container } from './Container.tsx'
+import { Pending } from './Pending.tsx'
+
+const tones = {
+  background: 'bg-background',
+  surface: 'bg-surface',
+  accent: 'bg-accent text-background',
+}
+
+interface SectionProps {
+  id: string
+  title: string
+  intro?: string
+  /** Aviso visible cuando el contenido de la sección es provisional. */
+  pending?: string
+  tone?: keyof typeof tones
+  children: ReactNode
+}
+
+export function Section({ id, title, intro, pending, tone = 'background', children }: SectionProps) {
+  const titleId = `${id}-title`
+
+  return (
+    <section id={id} aria-labelledby={titleId} className={`py-20 lg:py-28 ${tones[tone]}`}>
+      <Container>
+        <div className="flex flex-col items-start gap-5">
+          <h2 id={titleId} className="text-title">
+            {title}
+          </h2>
+          {intro && <p className="max-w-[60ch] text-lg leading-relaxed">{intro}</p>}
+          {pending && <Pending>{pending}</Pending>}
+        </div>
+        <div className="mt-12 lg:mt-16">{children}</div>
+      </Container>
+    </section>
+  )
+}

@@ -14,7 +14,7 @@ Landing page oficial del gimnasio Olympus CrossFit. Este repositorio es exclusiv
 ## Límites
 
 - Interfaz siempre en español.
-- No inventes información, precios, horarios, testimonios ni datos del gimnasio. Si falta un dato, pídelo.
+- No inventes información, precios, horarios, testimonios ni datos del gimnasio. Si falta un dato, pídelo y déjalo en `null` o vacío en `data/`: la interfaz lo muestra con `components/ui/Pending.tsx`. No debe quedar ninguno al publicar.
 - Sin backend, autenticación, PWA ni base de datos.
 - Sin enrutador ni estado global salvo necesidad justificada.
 - No elimines archivos sin verificar antes su propósito.
@@ -66,9 +66,10 @@ Aprobada por el propietario. Los tokens viven en `src/styles/globals.css`.
 
 - Los colores por defecto de Tailwind están anulados: `bg-red-500` y similares no existen.
 - Sobre `accent`, el texto va en `background`. Nunca blanco sobre naranja: su contraste es 2.71:1.
-- Tipografía Archivo, alojada en `src/assets/fonts/`. `h1` y `h2` usan la anchura expandida en 800; el resto, la normal.
-- Tamaños de titulares: `text-display` para el `h1` y `text-title` para los `h2`.
+- Tipografía Archivo, alojada en `src/assets/fonts/`. `h1`, `h2` y `h3` van en condensada, 900 y mayúsculas; el resto, en anchura normal.
+- Tamaños de titulares: `text-display` para el `h1`, `text-title` para los `h2` y `text-heading` para los `h3`. `text-outline` deja solo el contorno.
 - Botones con `components/ui/Button.tsx`: `primary` para la acción principal y `secondary` para el resto. Con `href` renderiza un enlace.
+- Cada sección usa `components/ui/Section.tsx`, que aporta el `h2`, el ancla y el fondo.
 - El logotipo oficial está pendiente. No lo inventes.
 
 ## Calidad

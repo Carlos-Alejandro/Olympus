@@ -8,7 +8,7 @@ type ButtonAsLink = ButtonOwnProps & ComponentPropsWithRef<'a'> & { href: string
 type ButtonAsButton = ButtonOwnProps & ComponentPropsWithRef<'button'> & { href?: never }
 
 const base =
-  'inline-flex min-h-13 cursor-pointer items-center justify-center rounded-md border-2 px-6 py-2 text-center text-[1.0625rem] font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50'
+  'inline-flex min-h-13 cursor-pointer items-center justify-center rounded-md border-2 px-6 py-2 text-center text-base font-bold tracking-wide uppercase transition-colors disabled:cursor-not-allowed disabled:opacity-50'
 
 const variants = {
   primary:
