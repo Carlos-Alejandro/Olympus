@@ -28,7 +28,7 @@ export function Coaches() {
           {...coach.photo}
           loading="lazy"
           style={reducedMotion ? undefined : { y: photoY }}
-          className="absolute inset-x-0 -top-[8%] h-[116%] w-full max-w-none object-cover"
+          className="absolute inset-x-0 -top-[8%] h-[116%] w-full max-w-none object-cover object-[25%_50%]"
         />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_10%_30%,var(--color-accent),transparent_65%)] opacity-90 mix-blend-color" />
       </div>
@@ -49,7 +49,6 @@ export function Coaches() {
               <Pending>Nombre por confirmar</Pending>
             )}
             {coach.specialty && <p className="text-lg text-muted">{coach.specialty}</p>}
-            {coach.pending && <Pending>{coach.pending}</Pending>}
           </div>
           <Button href={site.primaryAction.href} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
             <WhatsAppIcon className="size-5" />

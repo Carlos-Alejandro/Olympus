@@ -7,7 +7,6 @@ interface Coach {
   name: PendingValue
   specialty: PendingValue
   photo: Photo
-  pending?: string
 }
 
 /** El gimnasio tiene un solo coach. */
@@ -17,5 +16,4 @@ export const coach: Coach = {
   name: null,
   specialty: null,
   photo: photos.coach,
-  pending: 'Foto de referencia',
 }
