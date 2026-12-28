@@ -78,7 +78,7 @@ Aprobada por el propietario. Los tokens viven en `src/styles/globals.css`.
 ## Calidad
 
 - Mobile First: estilos base para móvil y variantes `sm:`, `md:`, `lg:` para ampliar.
-- Cada sección debe caber en una pantalla de escritorio (salvo la escena fija de «nosotros»).
+- Cada sección debe caber en una pantalla de escritorio («nosotros» y «programas» se quedan fijas mientras avanza el scroll).
 - HTML semántico, un solo `h1`, jerarquía de encabezados correcta, foco visible y navegación por teclado.
 - Imágenes optimizadas, con `alt`, `width` y `height`; `loading="lazy"` fuera de la primera pantalla.
 - Movimiento reducido: `globals.css` cubre las animaciones CSS. Las de Motion pasan por `MotionConfig` en `App`. Los valores ligados al scroll o al cursor no, así que cada componente los desactiva con `useReducedMotion`.

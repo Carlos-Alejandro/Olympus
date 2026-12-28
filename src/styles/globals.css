@@ -10,6 +10,9 @@
   font-display: swap;
 }
 
+/* Escenas que se quedan fijas con el scroll: solo si caben en pantalla y sin movimiento reducido */
+@custom-variant pin (@media (min-height: 34rem) and (prefers-reduced-motion: no-preference));
+
 @theme {
   /* Solo existe la paleta aprobada: se anulan los colores por defecto de Tailwind. */
   --color-*: initial;
