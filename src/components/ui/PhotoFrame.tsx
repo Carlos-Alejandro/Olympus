@@ -8,6 +8,8 @@ interface PhotoFrameProps {
   photo: Photo | null
   /** Posición en la lista: escalona la entrada. */
   order?: number
+  /** Parte del marco que debe verse para descubrir la foto. */
+  amount?: number
   className?: string
 }
 
@@ -16,7 +18,7 @@ interface PhotoFrameProps {
  * Dentro de un `group`, la luz naranja aparece al pasar el cursor; en pantallas táctiles queda fija.
  * Sin foto, reserva el espacio y lo indica.
  */
-export function PhotoFrame({ photo, order = 0, className = '' }: PhotoFrameProps) {
+export function PhotoFrame({ photo, order = 0, amount = 0.25, className = '' }: PhotoFrameProps) {
   const frameRef = useRef<HTMLDivElement>(null)
   const reducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: frameRef, offset: ['start end', 'end start'] })
@@ -29,7 +31,7 @@ export function PhotoFrame({ photo, order = 0, className = '' }: PhotoFrameProps
       className={`relative w-full overflow-hidden rounded-md ${className}`}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount }}
     >
       <m.div
         className="size-full"
