@@ -37,7 +37,7 @@ Arquitectura orientada a secciones: cada sección de la landing es independiente
 src/
 ├── app/App.tsx         Composición principal
 ├── assets/fonts/       Archivo (variable) y su licencia OFL
-├── assets/images/      Fotos de referencia y renders 3D de barra y discos
+├── assets/images/      Fotos de referencia
 ├── components/layout/  Encabezado, menú y pie de página
 ├── components/ui/      Button, Container, Section, PhotoFrame y Pending
 ├── data/               Contenido, un archivo por sección
@@ -69,7 +69,6 @@ Los datos sin confirmar están en `null` o vacíos en `src/data/` y la página l
 - **`strict` explícito en TypeScript.** No depende del valor por defecto del compilador.
 - **Movimiento reducido en los estilos globales.** `MotionConfig` y `useReducedMotion` cubren las de Motion.
 - **Animaciones.** La entrada de la hero es CSS. Las ligadas al scroll usan Motion con `LazyMotion` para cargar solo lo necesario.
-- **Imágenes de barra y discos.** Son renders 3D propios, no fotografías del gimnasio. Se pueden sustituir por fotos reales.
 - **Fuente alojada en el proyecto.** Archivo es un solo archivo variable de 100 kB, sin peticiones a terceros ni dependencias. Se precarga en `index.html`.
 - **Paleta cerrada.** Los colores por defecto de Tailwind están anulados para que solo se use la paleta aprobada.
 - **Favicon vacío.** Se mantiene hasta contar con el logotipo oficial.
@@ -80,6 +79,9 @@ Son provisionales y no muestran el gimnasio. Proceden de Unsplash, con [licencia
 
 | Archivo | Autoría |
 | --- | --- |
+| `about-varied.webp` | [Ryan De Hamer](https://unsplash.com/photos/WIPIAJW2-P8) |
+| `about-movement.webp` | [Victor Freitas](https://unsplash.com/photos/vqDAUejnwKw) |
+| `about-scaled.webp` | [Victor Freitas](https://unsplash.com/photos/usNAh-a1kgc) |
 | `hero-desktop.webp` | [Sven Mieke](https://unsplash.com/photos/woman-lifting-barbell-jO6vBWX9h9Y) |
 | `hero-mobile.webp` | [Sven Mieke](https://unsplash.com/photos/woman-lifting-barbell-jO6vBWX9h9Y) |
 | `program-fundamentals.webp` | [HamZa NOUASRIA](https://unsplash.com/photos/a-person-holding-a-kettle-in-a-gym-IlKTS8NCR7U) |

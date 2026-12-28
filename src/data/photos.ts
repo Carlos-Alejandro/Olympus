@@ -1,3 +1,6 @@
+import aboutMovement from '../assets/images/about-movement.webp'
+import aboutScaled from '../assets/images/about-scaled.webp'
+import aboutVaried from '../assets/images/about-varied.webp'
 import coach1 from '../assets/images/coach-1.webp'
 import coach2 from '../assets/images/coach-2.webp'
 import coach3 from '../assets/images/coach-3.webp'
@@ -14,6 +17,9 @@ import type { Photo } from '../types/content.ts'
 
 /** Fotografías de archivo, no son del gimnasio. Se sustituyen por fotos propias antes de publicar. */
 export const photos = {
+  aboutVaried: { src: aboutVaried, alt: 'Pesa rusa, balón medicinal y cuerda sobre un cajón', width: 1800, height: 1200 },
+  aboutMovement: { src: aboutMovement, alt: 'Persona levantando una barra cargada del suelo', width: 1800, height: 1200 },
+  aboutScaled: { src: aboutScaled, alt: 'Discos montados en el extremo de una barra', width: 1800, height: 1200 },
   programFundamentals: { src: programFundamentals, alt: 'Persona a punto de levantar una pesa rusa del suelo', width: 1000, height: 750 },
   programCrossfit: { src: programCrossfit, alt: 'Grupo de entrenamiento chocando las manos', width: 1000, height: 750 },
   programWeightlifting: { src: programWeightlifting, alt: 'Atleta con una barra cargada sobre los hombros', width: 1000, height: 750 },
